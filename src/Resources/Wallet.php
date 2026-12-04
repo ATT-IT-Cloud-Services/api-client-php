@@ -63,6 +63,26 @@ final class Wallet extends ResourceClient
 
     // <generated-openapi>
     /**
+     * @generated GET /wallet/bank-reference
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function bank_reference(?array $query = null): array
+    {
+        return parent::requestGet('/wallet/bank-reference', $query);
+    }
+
+    /**
+     * @generated POST /wallet/bank-reference
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_bank_reference(?array $body = null): array
+    {
+        return parent::requestPost('/wallet/bank-reference', $body);
+    }
+
+    /**
      * @generated GET /wallet/payout-request
      * @param array<string, scalar|null>|null $query
      * @return array<string, mixed>

@@ -128,6 +128,17 @@ final class PublicApi extends ResourceClient
     }
 
     /**
+     * GET /public/holiday-calendar — offline EU holiday locations and next holiday.
+     * Without a country, returns countries only and nextHoliday: null.
+     * @param array{country?: string, state?: string, region?: string, lang?: string, timezone?: string}|null $query
+     * @return array{success: true, countries: list<array{code: string, name: string}>, states: list<array{code: string, name: string}>, regions: list<array{code: string, name: string}>, nextHoliday: array{date: string, name: string, nameDe?: string, nameEn?: string}|null}
+     */
+    public function holiday_calendar(?array $query = null): array
+    {
+        return parent::requestGet('/public/holiday-calendar', $query);
+    }
+
+    /**
      * @generated GET /public/legal/[doc]
      * @param array<string, scalar|null>|null $query
      * @return array<string, mixed>
@@ -260,7 +271,8 @@ final class PublicApi extends ResourceClient
     /**
      * @generated GET /public/support-hours
      * @param array<string, scalar|null>|null $query
-     * @return array<string, mixed>
+     * Empty hour strings mean closed; holidays are ISO calendar dates.
+     * @return array{success: true, supportHours: array{timezone: string, weekdays: string, saturday: string, sunday: string, holidaysEnabled: bool, holidays: list<string>, holidayHours?: string, holidayCountry?: string, holidayState?: string, holidayRegion?: string, nextHoliday?: array{date: string, name: string, nameDe?: string, nameEn?: string}|null}}
      */
     public function support_hours(?array $query = null): array
     {

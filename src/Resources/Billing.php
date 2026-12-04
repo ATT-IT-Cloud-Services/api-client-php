@@ -137,6 +137,26 @@ final class Billing extends ResourceClient
     }
 
     /**
+     * @generated GET /account/legal-consent
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function legal_consent(?array $query = null): array
+    {
+        return parent::requestGet('/account/legal-consent', $query);
+    }
+
+    /**
+     * @generated POST /account/legal-consent
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_legal_consent(?array $body = null): array
+    {
+        return parent::requestPost('/account/legal-consent', $body);
+    }
+
+    /**
      * @generated GET /account/legal-documents
      * @param array<string, scalar|null>|null $query
      * @return array<string, mixed>

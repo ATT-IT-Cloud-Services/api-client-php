@@ -333,6 +333,16 @@ final class Pods extends ResourceClient
     }
 
     /**
+     * @generated GET /pods/[id]/revisions/[revisionId]/files
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function revisions_files(string $id, string $revisionId, ?array $query = null): array
+    {
+        return parent::requestGet('/pods/' . self::encode($id) . '/revisions/' . self::encode($revisionId) . '/files', $query);
+    }
+
+    /**
      * @generated GET /pods/[id]/schedules
      * @param array<string, scalar|null>|null $query
      * @return array<string, mixed>
@@ -360,6 +370,37 @@ final class Pods extends ResourceClient
     public function stats(string $id, ?array $query = null): array
     {
         return parent::requestGet('/pods/' . self::encode($id) . '/stats', $query);
+    }
+
+    /**
+     * @generated DELETE /pods/[id]/storage
+     * @param array<string, scalar|null>|null $query
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function delete_storage(string $id, ?array $query = null, ?array $body = null): array
+    {
+        return parent::requestDelete('/pods/' . self::encode($id) . '/storage', $query, $body);
+    }
+
+    /**
+     * @generated GET /pods/[id]/storage
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function storage(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/pods/' . self::encode($id) . '/storage', $query);
+    }
+
+    /**
+     * @generated POST /pods/[id]/storage
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_storage(string $id, ?array $body = null): array
+    {
+        return parent::requestPost('/pods/' . self::encode($id) . '/storage', $body);
     }
 
     /**
@@ -595,6 +636,26 @@ final class Pods extends ResourceClient
     }
 
     /**
+     * @generated GET /pods/onboarding
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function onboarding(?array $query = null): array
+    {
+        return parent::requestGet('/pods/onboarding', $query);
+    }
+
+    /**
+     * @generated POST /pods/onboarding
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_onboarding(?array $body = null): array
+    {
+        return parent::requestPost('/pods/onboarding', $body);
+    }
+
+    /**
      * @generated GET /pods/packages
      * @param array<string, scalar|null>|null $query
      * @return array<string, mixed>
@@ -612,6 +673,16 @@ final class Pods extends ResourceClient
     public function post_packages(?array $body = null): array
     {
         return parent::requestPost('/pods/packages', $body);
+    }
+
+    /**
+     * @generated GET /pods/prices
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function prices(?array $query = null): array
+    {
+        return parent::requestGet('/pods/prices', $query);
     }
 
     /**
@@ -991,6 +1062,16 @@ final class Pods extends ResourceClient
     }
 
     /**
+     * @generated GET /pods/projects/[id]/proxy
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function projects_proxy(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/pods/projects/' . self::encode($id) . '/proxy', $query);
+    }
+
+    /**
      * @generated GET /pods/projects/[id]/reference
      * @param array<string, scalar|null>|null $query
      * @return array<string, mixed>
@@ -998,6 +1079,26 @@ final class Pods extends ResourceClient
     public function projects_reference(string $id, ?array $query = null): array
     {
         return parent::requestGet('/pods/projects/' . self::encode($id) . '/reference', $query);
+    }
+
+    /**
+     * @generated GET /pods/projects/[id]/relays
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function projects_relays(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/pods/projects/' . self::encode($id) . '/relays', $query);
+    }
+
+    /**
+     * @generated POST /pods/projects/[id]/relays
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_projects_relays(string $id, ?array $body = null): array
+    {
+        return parent::requestPost('/pods/projects/' . self::encode($id) . '/relays', $body);
     }
 
     /**
@@ -1060,6 +1161,58 @@ final class Pods extends ResourceClient
     public function post_projects_storage_backends(string $id, ?array $body = null): array
     {
         return parent::requestPost('/pods/projects/' . self::encode($id) . '/storage-backends', $body);
+    }
+
+    /**
+     * @generated DELETE /pods/projects/[id]/storage-targets
+     * @param array<string, scalar|null>|null $query
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function delete_projects_storage_targets(string $id, ?array $query = null, ?array $body = null): array
+    {
+        return parent::requestDelete('/pods/projects/' . self::encode($id) . '/storage-targets', $query, $body);
+    }
+
+    /**
+     * @generated GET /pods/projects/[id]/storage-targets
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function projects_storage_targets(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/pods/projects/' . self::encode($id) . '/storage-targets', $query);
+    }
+
+    /**
+     * @generated POST /pods/projects/[id]/storage-targets
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_projects_storage_targets(string $id, ?array $body = null): array
+    {
+        return parent::requestPost('/pods/projects/' . self::encode($id) . '/storage-targets', $body);
+    }
+
+    /**
+     * @generated DELETE /pods/projects/[id]/storage-targets/objects
+     * @param array<string, scalar|null>|null $query
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function delete_projects_storage_targets_objects(string $id, ?array $query = null, ?array $body = null): array
+    {
+        return parent::requestDelete('/pods/projects/' . self::encode($id) . '/storage-targets/objects', $query, $body);
+    }
+
+    /**
+     * @generated GET /pods/projects/[id]/storage-targets/objects
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function projects_storage_targets_objects(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/pods/projects/' . self::encode($id) . '/storage-targets/objects', $query);
     }
 
     /**
@@ -1180,6 +1333,16 @@ final class Pods extends ResourceClient
     public function registry(?array $query = null): array
     {
         return parent::requestGet('/pods/registry', $query);
+    }
+
+    /**
+     * @generated GET /pods/requirements
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function requirements(?array $query = null): array
+    {
+        return parent::requestGet('/pods/requirements', $query);
     }
 
     /**

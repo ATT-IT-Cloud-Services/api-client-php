@@ -164,6 +164,97 @@ final class User extends ResourceClient
     }
 
     /**
+     * @generated GET /user/data-export
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function data_export(?array $query = null): array
+    {
+        return parent::requestGet('/user/data-export', $query);
+    }
+
+    /**
+     * @generated POST /user/data-export
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_data_export(?array $body = null): array
+    {
+        return parent::requestPost('/user/data-export', $body);
+    }
+
+    /**
+     * @generated DELETE /user/data-export/[id]
+     * @param array<string, scalar|null>|null $query
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function delete_data_export(string $id, ?array $query = null, ?array $body = null): array
+    {
+        return parent::requestDelete('/user/data-export/' . self::encode($id), $query, $body);
+    }
+
+    /**
+     * @generated GET /user/data-export/[id]
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function get_data_export(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/user/data-export/' . self::encode($id), $query);
+    }
+
+    /**
+     * @generated GET /user/data-switch
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function data_switch(?array $query = null): array
+    {
+        return parent::requestGet('/user/data-switch', $query);
+    }
+
+    /**
+     * @generated POST /user/data-switch
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_data_switch(?array $body = null): array
+    {
+        return parent::requestPost('/user/data-switch', $body);
+    }
+
+    /**
+     * @generated GET /user/data-switch/[id]
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function get_data_switch(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/user/data-switch/' . self::encode($id), $query);
+    }
+
+    /**
+     * @generated PATCH /user/data-switch/[id]
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function update_data_switch(string $id, ?array $body = null): array
+    {
+        return parent::requestPatch('/user/data-switch/' . self::encode($id), $body);
+    }
+
+    /**
+     * @generated GET /user/data-switch/[id]/receipt
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function data_switch_receipt(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/user/data-switch/' . self::encode($id) . '/receipt', $query);
+    }
+
+    /**
      * @generated POST /user/date-of-birth
      * @param array<string, mixed>|null $body
      * @return array<string, mixed>

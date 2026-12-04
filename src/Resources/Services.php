@@ -1417,11 +1417,21 @@ final class Services extends ResourceClient
     }
 
     /**
+     * @generated GET /services/[id]/subscription/withdraw
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function subscription_withdraw(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/services/' . self::encode($id) . '/subscription/withdraw', $query);
+    }
+
+    /**
      * @generated POST /services/[id]/subscription/withdraw
      * @param array<string, mixed>|null $body
      * @return array<string, mixed>
      */
-    public function subscription_withdraw(string $id, ?array $body = null): array
+    public function post_subscription_withdraw(string $id, ?array $body = null): array
     {
         return parent::requestPost('/services/' . self::encode($id) . '/subscription/withdraw', $body);
     }
