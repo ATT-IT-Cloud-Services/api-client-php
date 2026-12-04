@@ -6,7 +6,7 @@ namespace Ignite\ApiClient\Tests;
 
 use Ignite\ApiClient\IgniteClient;
 use Ignite\ApiClient\IgniteClientConfig;
-use Ignite\ApiClient\Resources\Container;
+use Ignite\ApiClient\Resources\Pods;
 use Ignite\ApiClient\Resources\Plus;
 use Ignite\ApiClient\Resources\PublicApi;
 use Ignite\ApiClient\Resources\ResourceClient;
@@ -21,7 +21,7 @@ final class ClientResourcesTest extends TestCase
         $client = new IgniteClient(new IgniteClientConfig('https://api.example.test'));
 
         $this->assertInstanceOf(Team::class, $client->team);
-        $this->assertInstanceOf(Container::class, $client->container);
+        $this->assertInstanceOf(Pods::class, $client->pods);
         $this->assertInstanceOf(Plus::class, $client->plus);
         $this->assertInstanceOf(PublicApi::class, $client->publicApi);
         $this->assertTrue(method_exists($client->auth, 'login'));
