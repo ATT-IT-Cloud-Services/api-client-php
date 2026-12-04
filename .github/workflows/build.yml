@@ -19,15 +19,33 @@ jobs:
   build:
     name: Build & test
     runs-on: leaseweb
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
 
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.2"
-          extensions: json
-          coverage: none
-          tools: composer:v2
+      # setup-php needs passwordless sudo and hangs on the leaseweb runner.
+      # A static CLI build plus Composer needs no root.
+      - name: Install PHP and Composer
+        run: |
+          set -euo pipefail
+          root="${RUNNER_TEMP}/php-cli"
+          mkdir -p "${root}/bin"
+          curl -fsSL -o /tmp/php.tgz \
+            "https://dl.static-php.dev/v3/php-bin/common/php-8.2.36-cli-linux-x86_64.tar.gz"
+          echo "0c6aa829dbfcb58cbff56d0c3137d0e127ae25c384f27e736fa8630e0463880e  /tmp/php.tgz" | sha256sum -c -
+          tar -xzf /tmp/php.tgz -C "${root}/bin"
+          chmod +x "${root}/bin/php"
+          curl -fsSL -o "${root}/bin/composer.phar" \
+            "https://getcomposer.org/download/2.11.3/composer.phar"
+          echo "04f8b003da4e3a2459056591fbfebd02b4dc3e5adeb158616b90cf55a65113ec  ${root}/bin/composer.phar" | sha256sum -c -
+          cat > "${root}/bin/composer" << EOF
+          #!/bin/sh
+          exec "${root}/bin/php" "${root}/bin/composer.phar" "\$@"
+          EOF
+          chmod +x "${root}/bin/composer"
+          echo "${root}/bin" >> "${GITHUB_PATH}"
+          "${root}/bin/php" -v
+          "${root}/bin/composer" --version
 
       - name: Validate composer.json
         run: composer validate --no-check-lock
