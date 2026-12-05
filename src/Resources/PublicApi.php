@@ -250,6 +250,7 @@ final class PublicApi extends ResourceClient
 
     /**
      * @generated POST /public/setup/assets
+     * @deprecated Appearance is theme-owned; returns appearanceManagedByTheme (status 410).
      * @param array<string, mixed>|null $body
      * @return array<string, mixed>
      */

@@ -36,6 +36,7 @@ final class ErrorCodes
     public const ACCOUNT_NOT_LINKED_TO_THIS_PROVIDER = 'accountNotLinkedToThisProvider';
     public const ACCOUNT_SUSPENDED = 'accountSuspended';
     public const ACCOUNT_SUSPENDED2 = 'accountSuspended2';
+    public const ACCOUNT_TYPE_CHANGE_CONFIRMATION_REQUIRED = 'accountTypeChangeConfirmationRequired';
     public const ACTION_COULD_NOT_BE_LOADED = 'actionCouldNotBeLoaded';
     public const ACTION_COULD_NOT_BE_LOADED2 = 'actionCouldNotBeLoaded2';
     public const ACTION_FAILED = 'actionFailed';
@@ -43,6 +44,7 @@ final class ErrorCodes
     public const ACTION_MUST_BE_APPROVED_OR_DECLINED = 'actionMustBeApprovedOrDeclined';
     public const ACTION_NOT_IMPLEMENTED = 'actionNotImplemented';
     public const ACTION_NOT_IMPLEMENTED2 = 'actionNotImplemented2';
+    public const ACTION_UNSUPPORTED = 'actionUnsupported';
     public const ACTIVE_AUTO_TOP_UPS_MUST_BE_RECREATED_TO_CHANGE_THE_AMOUNT = 'activeAutoTopUpsMustBeRecreatedToChangeTheAmount';
     public const ACTIVE_SESSION_COUNT = 'activeSessionCount';
     public const ADDRESS_AND_GOTO_ARE_REQUIRED = 'addressAndGotoAreRequired';
@@ -62,6 +64,7 @@ final class ErrorCodes
     public const ADMIN_SCHEDULED_PERCENT_DISCOUNT_ADDITIONAL_MONTHS_AFTER_FIRST_DISCOUNTE = 'adminScheduledPercentDiscountAdditionalMonthsAfterFirstDiscounte';
     public const ADMIN_SCHEDULED_PERCENT_DISCOUNT_MUST_BE_AN_OBJECT_OR_NULL = 'adminScheduledPercentDiscountMustBeAnObjectOrNull';
     public const ADMIN_SCHEDULED_PERCENT_DISCOUNT_PERCENT_MUST_BE_BETWEEN0_AND100 = 'adminScheduledPercentDiscountPercentMustBeBetween0And100';
+    public const ADMIN_TWO_FACTOR_REQUIRED = 'adminTwoFactorRequired';
     public const ADMIN_UPGRADE_EXCEEDS_CATEGORY_LIMIT = 'adminUpgradeExceedsCategoryLimit';
     public const ADMIN_UPGRADE_MIXED_DIRECTION_NOT_ALLOWED = 'adminUpgradeMixedDirectionNotAllowed';
     public const ADMINS_CANNOT_BE_DELETED = 'adminsCannotBeDeleted';
@@ -122,6 +125,7 @@ final class ErrorCodes
     public const AN_OPERATION_IS_ALREADY_RUNNING_ON_THIS_VM_A_RESTORE_IS_ONLY_POSSIBLE_ONCE_IT_C2 = 'anOperationIsAlreadyRunningOnThisVmARestoreIsOnlyPossibleOnceItC2';
     public const AN_OPERATION_IS_ALREADY_RUNNING_ON_THIS_VM_ANOTHER_BACKUP_CAN_ONLY_BE_STARTED_O = 'anOperationIsAlreadyRunningOnThisVmAnotherBackupCanOnlyBeStartedO';
     public const AN_OPERATION_IS_ALREADY_RUNNING_ON_THIS_VM_ANOTHER_BACKUP_CAN_ONLY_BE_STARTED_O2 = 'anOperationIsAlreadyRunningOnThisVmAnotherBackupCanOnlyBeStartedO2';
+    public const ANALYTICS_GEO_REFRESH_FAILED = 'analyticsGeoRefreshFailed';
     public const API_ERROR_UNKNOWN = 'apiErrorUnknown';
     public const API_KEY_ID_IS_REQUIRED = 'apiKeyIdIsRequired';
     public const API_KEY_LIMIT_REACHED_FOR_YOUR_ACCOUNT = 'apiKeyLimitReachedForYourAccount';
@@ -159,6 +163,7 @@ final class ErrorCodes
     public const AUTO_TOPUP_DAY_LOCKED_BY_MOLLIE = 'autoTopupDayLockedByMollie';
     public const AUTO_TOPUP_INVALID_TIMEZONE = 'autoTopupInvalidTimezone';
     public const AUTO_TOPUP_NEXT_CHARGE_DATE_FAILED = 'autoTopupNextChargeDateFailed';
+    public const AUTO_TOPUP_THRESHOLD_INVALID = 'autoTopupThresholdInvalid';
     public const AUTOMATIC_CAPACITY_IS_ONLY_AVAILABLE_FOR_PROXMOX_PRODUCTS = 'automaticCapacityIsOnlyAvailableForProxmoxProducts';
     public const AUTOMATIC_CAPACITY_IS_ONLY_AVAILABLE_FOR_PROXMOX_PRODUCTS2 = 'automaticCapacityIsOnlyAvailableForProxmoxProducts2';
     public const AUTOPAY_CANNOT_BE_ENABLED_ACCOUNT_IS_LOCKED_BY_PARENTAL_CONTROLS = 'autopayCannotBeEnabledAccountIsLockedByParentalControls';
@@ -169,9 +174,14 @@ final class ErrorCodes
     public const BACKUP_DELETION_NOT_SUPPORTED_FOR_THIS_PROVIDER = 'backupDeletionNotSupportedForThisProvider';
     public const BACKUP_DOWNLOAD_NOT_SUPPORTED_FOR_THIS_PROVIDER = 'backupDownloadNotSupportedForThisProvider';
     public const BACKUP_RESTORE_NOT_SUPPORTED_FOR_THIS_PROVIDER = 'backupRestoreNotSupportedForThisProvider';
+    public const BACKUP_UPGRADE_LIMIT_EXCEEDED = 'backupUpgradeLimitExceeded';
+    public const BACKUP_UPGRADE_NOT_ENABLED = 'backupUpgradeNotEnabled';
+    public const BACKUP_UPGRADE_ONLY_INCREASES = 'backupUpgradeOnlyIncreases';
     public const BACKUPS_NOT_SUPPORTED_FOR_THIS_PROVIDER = 'backupsNotSupportedForThisProvider';
     public const BALANCE_MUST_BE_A_VALID_NUMBER = 'balanceMustBeAValidNumber';
     public const BALANCE_MUST_BE_A_VALID_NUMBER2 = 'balanceMustBeAValidNumber2';
+    public const BIC_INVALID = 'bicInvalid';
+    public const BIC_REQUIRED = 'bicRequired';
     public const BILLING_ADDRESS_IS_REQUIRED = 'billingAddressIsRequired';
     public const BILLING_ADDRESS_NOT_FOUND = 'billingAddressNotFound';
     public const BILLING_ADDRESS_NOT_FOUND_OR_UNAUTHORIZED = 'billingAddressNotFoundOrUnauthorized';
@@ -333,6 +343,7 @@ final class ErrorCodes
     public const COMPANY_NOT_ACTIVE = 'companyNotActive';
     public const COMPANY_NOT_FOUND = 'companyNotFound';
     public const COMPANY_TENANT_REQUIRED = 'companyTenantRequired';
+    public const COMPANY_TRANSFER_ALREADY_ACCEPTED = 'companyTransferAlreadyAccepted';
     public const COMPANY_TRANSFER_ALREADY_PENDING = 'companyTransferAlreadyPending';
     public const COMPANY_TRANSFER_DEADLINE_PASSED = 'companyTransferDeadlinePassed';
     public const COMPANY_TRANSFER_NO_LONGER_PENDING = 'companyTransferNoLongerPending';
@@ -358,16 +369,17 @@ final class ErrorCodes
     public const CONTAINER_API_KEY_REQUIRED = 'containerApiKeyRequired';
     public const CONTAINER_API_KEY_SCOPES_REQUIRED = 'containerApiKeyScopesRequired';
     public const CONTAINER_BACKEND_NAME_REQUIRED = 'containerBackendNameRequired';
-    public const CONTAINER_BACKUP_NOT_DOWNLOADABLE = 'containerBackupNotDownloadable';
-    public const CONTAINER_BACKUP_NOT_FOUND = 'containerBackupNotFound';
     public const CONTAINER_BACKUP_KEEP_INVALID = 'containerBackupKeepInvalid';
     public const CONTAINER_BACKUP_LIMIT_REACHED = 'containerBackupLimitReached';
+    public const CONTAINER_BACKUP_NOT_DOWNLOADABLE = 'containerBackupNotDownloadable';
+    public const CONTAINER_BACKUP_NOT_FOUND = 'containerBackupNotFound';
     public const CONTAINER_BACKUP_RETENTION_INVALID = 'containerBackupRetentionInvalid';
     public const CONTAINER_BACKUP_TIMEZONE_INVALID = 'containerBackupTimezoneInvalid';
     public const CONTAINER_BILLING_CYCLE_MISSING = 'containerBillingCycleMissing';
     public const CONTAINER_BILLING_MISSING = 'containerBillingMissing';
     public const CONTAINER_BILLING_OWNER_MISSING = 'containerBillingOwnerMissing';
     public const CONTAINER_BILLING_REQUIRED = 'containerBillingRequired';
+    public const CONTAINER_BLOCKED = 'containerBlocked';
     public const CONTAINER_BUSINESS_ONLY = 'containerBusinessOnly';
     public const CONTAINER_CERTIFICATE_INVALID = 'containerCertificateInvalid';
     public const CONTAINER_CERTIFICATE_KEY_INVALID = 'containerCertificateKeyInvalid';
@@ -375,6 +387,13 @@ final class ErrorCodes
     public const CONTAINER_COMPOSE_YAML_REQUIRED = 'containerComposeYamlRequired';
     public const CONTAINER_CONSOLE_COMMAND_FAILED = 'containerConsoleCommandFailed';
     public const CONTAINER_CONSOLE_COMMAND_REQUIRED = 'containerConsoleCommandRequired';
+    public const CONTAINER_COST_CENTER_NAME_REQUIRED = 'containerCostCenterNameRequired';
+    public const CONTAINER_COST_CENTER_NOT_FOUND = 'containerCostCenterNotFound';
+    public const CONTAINER_COST_CENTER_TARGET_INVALID = 'containerCostCenterTargetInvalid';
+    public const CONTAINER_CREDIT_CHECK_REQUIRED = 'containerCreditCheckRequired';
+    public const CONTAINER_CREDIT_LIMIT_ADMIN_ONLY = 'containerCreditLimitAdminOnly';
+    public const CONTAINER_CREDIT_LIMIT_BUSINESS_ONLY = 'containerCreditLimitBusinessOnly';
+    public const CONTAINER_CREDIT_LIMIT_REASON_REQUIRED = 'containerCreditLimitReasonRequired';
     public const CONTAINER_DATABASE_HOST_REQUIRED = 'containerDatabaseHostRequired';
     public const CONTAINER_DATABASE_NAME_REQUIRED = 'containerDatabaseNameRequired';
     public const CONTAINER_DATABASE_PORT_INVALID = 'containerDatabasePortInvalid';
@@ -399,11 +418,13 @@ final class ErrorCodes
     public const CONTAINER_GIT_REPO_REQUIRED = 'containerGitRepoRequired';
     public const CONTAINER_GIT_SOURCE_NAME_REQUIRED = 'containerGitSourceNameRequired';
     public const CONTAINER_GIT_TOKEN_REQUIRED = 'containerGitTokenRequired';
+    public const CONTAINER_GLOBAL_TENANT_UNDELETABLE = 'containerGlobalTenantUndeletable';
     public const CONTAINER_HOST_PORT_INVALID = 'containerHostPortInvalid';
     public const CONTAINER_HOST_PORT_TAKEN = 'containerHostPortTaken';
     public const CONTAINER_HOSTNAME_INVALID = 'containerHostnameInvalid';
     public const CONTAINER_HOSTNAME_REQUIRED = 'containerHostnameRequired';
     public const CONTAINER_IMAGE_DIGEST_INVALID = 'containerImageDigestInvalid';
+    public const CONTAINER_IMAGE_REFERENCE_INVALID = 'containerImageReferenceInvalid';
     public const CONTAINER_IMAGE_REFERENCE_REQUIRED = 'containerImageReferenceRequired';
     public const CONTAINER_IMPORT_FAILED = 'containerImportFailed';
     public const CONTAINER_INTERCONNECT_NEEDS_TWO_PODS = 'containerInterconnectNeedsTwoPods';
@@ -411,9 +432,12 @@ final class ErrorCodes
     public const CONTAINER_INVALID_PATH = 'containerInvalidPath';
     public const CONTAINER_INVOICE_NOT_ENABLED = 'containerInvoiceNotEnabled';
     public const CONTAINER_IP_ADDRESS_INVALID = 'containerIpAddressInvalid';
+    public const CONTAINER_IP_ADDRESS_NOT_AVAILABLE = 'containerIpAddressNotAvailable';
     public const CONTAINER_IP_ADDRESS_NOT_FOUND = 'containerIpAddressNotFound';
+    public const CONTAINER_IP_ADDRESS_POOL_EMPTY = 'containerIpAddressPoolEmpty';
     public const CONTAINER_IP_ADDRESS_REQUIRED = 'containerIpAddressRequired';
     public const CONTAINER_IP_ADDRESS_TAKEN = 'containerIpAddressTaken';
+    public const CONTAINER_LISTENER_CREATE_FAILED = 'containerListenerCreateFailed';
     public const CONTAINER_LISTENER_NAME_REQUIRED = 'containerListenerNameRequired';
     public const CONTAINER_LISTENER_NODE_REQUIRED = 'containerListenerNodeRequired';
     public const CONTAINER_LOGS_DB_HINT = 'containerLogsDbHint';
@@ -430,12 +454,32 @@ final class ErrorCodes
     public const CONTAINER_NO_WORKER_IN_REGION = 'containerNoWorkerInRegion';
     public const CONTAINER_NOT_RUNNING = 'containerNotRunning';
     public const CONTAINER_NOT_RUNNING_DEPLOY_FIRST = 'containerNotRunningDeployFirst';
+    public const CONTAINER_NOTIFICATION_CHANNEL_NOT_FOUND = 'containerNotificationChannelNotFound';
+    public const CONTAINER_NOTIFICATION_CHAT_REQUIRED = 'containerNotificationChatRequired';
+    public const CONTAINER_NOTIFICATION_KIND_INVALID = 'containerNotificationKindInvalid';
+    public const CONTAINER_NOTIFICATION_TOKEN_INVALID = 'containerNotificationTokenInvalid';
+    public const CONTAINER_NOTIFICATION_URL_INVALID = 'containerNotificationUrlInvalid';
     public const CONTAINER_OVERDUE_ACTION_BLOCKED = 'containerOverdueActionBlocked';
+    public const CONTAINER_PACKAGE_NOT_FOUND = 'containerPackageNotFound';
     public const CONTAINER_PATH_REQUIRED = 'containerPathRequired';
     public const CONTAINER_PERMISSION_DENIED = 'containerPermissionDenied';
+    public const CONTAINER_PLATFORM_BUCKET_MISSING = 'containerPlatformBucketMissing';
+    public const CONTAINER_POD_NOT_READY = 'containerPodNotReady';
+    public const CONTAINER_POD_POWER_ACTION_FAILED = 'containerPodPowerActionFailed';
+    public const CONTAINER_POD_POWER_ACTION_TIMEOUT = 'containerPodPowerActionTimeout';
     public const CONTAINER_PORT_FORWARD_NOT_FOUND = 'containerPortForwardNotFound';
     public const CONTAINER_PORT_FORWARD_NOT_NEEDED_ON_FLOATING = 'containerPortForwardNotNeededOnFloating';
     public const CONTAINER_PORT_NOT_FOUND = 'containerPortNotFound';
+    public const CONTAINER_PRICE_AMOUNT_INVALID = 'containerPriceAmountInvalid';
+    public const CONTAINER_PRICE_CHANGE_DEADLINE_PASSED = 'containerPriceChangeDeadlinePassed';
+    public const CONTAINER_PRICE_CHANGE_DECISION_INVALID = 'containerPriceChangeDecisionInvalid';
+    public const CONTAINER_PRICE_CHANGE_EMPTY = 'containerPriceChangeEmpty';
+    public const CONTAINER_PRICE_CHANGE_NOT_FOUND = 'containerPriceChangeNotFound';
+    public const CONTAINER_PRICE_KEY_UNKNOWN = 'containerPriceKeyUnknown';
+    public const CONTAINER_PRICE_LIST_NAME_REQUIRED = 'containerPriceListNameRequired';
+    public const CONTAINER_PRICE_LIST_NOT_FOUND = 'containerPriceListNotFound';
+    public const CONTAINER_PROJECT_LIMIT_INVALID = 'containerProjectLimitInvalid';
+    public const CONTAINER_PROJECT_LIMIT_REACHED = 'containerProjectLimitReached';
     public const CONTAINER_PROJECT_NAME_REQUIRED = 'containerProjectNameRequired';
     public const CONTAINER_PROJECT_NOT_FOUND = 'containerProjectNotFound';
     public const CONTAINER_PROJECT_NOT_PROVISIONED = 'containerProjectNotProvisioned';
@@ -443,13 +487,26 @@ final class ErrorCodes
     public const CONTAINER_RDNS_NO_REVERSE_ZONE = 'containerRdnsNoReverseZone';
     public const CONTAINER_REGION_API_KEY_MISSING = 'containerRegionApiKeyMissing';
     public const CONTAINER_REGION_UNAVAILABLE = 'containerRegionUnavailable';
+    public const CONTAINER_REGISTRY_ACCESS_DENIED = 'containerRegistryAccessDenied';
+    public const CONTAINER_RELAY_HEALTH_PATH_INVALID = 'containerRelayHealthPathInvalid';
+    public const CONTAINER_RELAY_MEMBER_NOT_ATTACHED = 'containerRelayMemberNotAttached';
+    public const CONTAINER_RELAY_NAME_REQUIRED = 'containerRelayNameRequired';
+    public const CONTAINER_RELAY_NOT_FOUND = 'containerRelayNotFound';
+    public const CONTAINER_RELAY_PORT_INVALID = 'containerRelayPortInvalid';
+    public const CONTAINER_RELAY_PROTOCOL_INVALID = 'containerRelayProtocolInvalid';
+    public const CONTAINER_RESTART_ATTEMPTS_INVALID = 'containerRestartAttemptsInvalid';
+    public const CONTAINER_RESTART_WINDOW_INVALID = 'containerRestartWindowInvalid';
     public const CONTAINER_REVISION_NOT_FOUND = 'containerRevisionNotFound';
     public const CONTAINER_REVISION_PINNED = 'containerRevisionPinned';
+    public const CONTAINER_ROLLOUT_STEP_SECONDS_INVALID = 'containerRolloutStepSecondsInvalid';
+    public const CONTAINER_ROLLOUT_STEPS_INVALID = 'containerRolloutStepsInvalid';
     public const CONTAINER_RUNTIME_GROUP_NAME_REQUIRED = 'containerRuntimeGroupNameRequired';
     public const CONTAINER_RUNTIME_GROUP_SLUG_INVALID = 'containerRuntimeGroupSlugInvalid';
     public const CONTAINER_SCHEDULE_ACTIONS_REQUIRED = 'containerScheduleActionsRequired';
     public const CONTAINER_SCHEDULE_CRON_INVALID = 'containerScheduleCronInvalid';
     public const CONTAINER_SCHEDULE_NAME_REQUIRED = 'containerScheduleNameRequired';
+    public const CONTAINER_SERVICE_CLASS_UNKNOWN = 'containerServiceClassUnknown';
+    public const CONTAINER_SERVICE_MISSING_SUBSCRIPTION = 'containerServiceMissingSubscription';
     public const CONTAINER_SERVICE_NOT_ON_CONTROL_PLANE = 'containerServiceNotOnControlPlane';
     public const CONTAINER_SERVICE_POD_MISSING = 'containerServicePodMissing';
     public const CONTAINER_SSH_KEY_DUPLICATE = 'containerSshKeyDuplicate';
@@ -457,6 +514,17 @@ final class ErrorCodes
     public const CONTAINER_SSH_KEY_INVALID = 'containerSshKeyInvalid';
     public const CONTAINER_SSH_KEY_NAME_REQUIRED = 'containerSshKeyNameRequired';
     public const CONTAINER_SSH_KEY_NOT_FOUND = 'containerSshKeyNotFound';
+    public const CONTAINER_STORAGE_BACKEND_MISSING = 'containerStorageBackendMissing';
+    public const CONTAINER_STORAGE_BACKEND_UNAVAILABLE = 'containerStorageBackendUnavailable';
+    public const CONTAINER_STORAGE_BUCKET_INVALID = 'containerStorageBucketInvalid';
+    public const CONTAINER_STORAGE_BUCKET_REQUIRED = 'containerStorageBucketRequired';
+    public const CONTAINER_STORAGE_CREDENTIALS_REQUIRED = 'containerStorageCredentialsRequired';
+    public const CONTAINER_STORAGE_ENDPOINT_INVALID = 'containerStorageEndpointInvalid';
+    public const CONTAINER_STORAGE_ENDPOINT_REQUIRED = 'containerStorageEndpointRequired';
+    public const CONTAINER_STORAGE_OBJECT_NOT_FOUND = 'containerStorageObjectNotFound';
+    public const CONTAINER_STORAGE_PREFIX_INVALID = 'containerStoragePrefixInvalid';
+    public const CONTAINER_STORAGE_TARGET_NAME_REQUIRED = 'containerStorageTargetNameRequired';
+    public const CONTAINER_STORAGE_TARGET_NOT_FOUND = 'containerStorageTargetNotFound';
     public const CONTAINER_SUB_TENANT_NESTING_FORBIDDEN = 'containerSubTenantNestingForbidden';
     public const CONTAINER_TARGET_IP_REQUIRED = 'containerTargetIpRequired';
     public const CONTAINER_TARGET_NODE_REQUIRED = 'containerTargetNodeRequired';
@@ -464,23 +532,35 @@ final class ErrorCodes
     public const CONTAINER_TEMPLATE_DEFINITION_REQUIRED = 'containerTemplateDefinitionRequired';
     public const CONTAINER_TEMPLATE_DEPLOY_FAILED = 'containerTemplateDeployFailed';
     public const CONTAINER_TEMPLATE_FEED_SIGNATURE_REQUIRED = 'containerTemplateFeedSignatureRequired';
+    public const CONTAINER_TEMPLATE_ID_REQUIRED = 'containerTemplateIdRequired';
     public const CONTAINER_TEMPLATE_NAME_REQUIRED = 'containerTemplateNameRequired';
     public const CONTAINER_TEMPLATE_NOT_FOUND = 'containerTemplateNotFound';
     public const CONTAINER_TEMPLATE_NOT_PUBLISHED = 'containerTemplateNotPublished';
     public const CONTAINER_TEMPLATE_SCHEMA_INVALID = 'containerTemplateSchemaInvalid';
+    public const CONTAINER_TEMPLATE_SOURCE_REQUIRED = 'containerTemplateSourceRequired';
     public const CONTAINER_TEMPLATE_VERSION_REQUIRED = 'containerTemplateVersionRequired';
     public const CONTAINER_TEMPLATES_DISABLED = 'containerTemplatesDisabled';
     public const CONTAINER_TEMPLATES_LOAD_FAILED = 'containerTemplatesLoadFailed';
     public const CONTAINER_TENANT_CREATE_FAILED = 'containerTenantCreateFailed';
+    public const CONTAINER_TENANT_LIMIT_INVALID = 'containerTenantLimitInvalid';
+    public const CONTAINER_TENANT_LIMIT_REACHED = 'containerTenantLimitReached';
     public const CONTAINER_TENANT_NAME_REQUIRED = 'containerTenantNameRequired';
     public const CONTAINER_TENANT_NOT_ACCESSIBLE = 'containerTenantNotAccessible';
+    public const CONTAINER_TENANT_NOT_EMPTY = 'containerTenantNotEmpty';
+    public const CONTAINER_TENANT_REQUIRES_PLUS = 'containerTenantRequiresPlus';
+    public const CONTAINER_TERMS_NOT_ACCEPTED = 'containerTermsNotAccepted';
     public const CONTAINER_TOKEN_AMOUNT_INVALID = 'containerTokenAmountInvalid';
     public const CONTAINER_TOKEN_CREDIT_LIMIT_REACHED = 'containerTokenCreditLimitReached';
+    public const CONTAINER_TOKEN_WALLETS_DISABLED = 'containerTokenWalletsDisabled';
     public const CONTAINER_TRANSFER_KEY_LABEL_REQUIRED = 'containerTransferKeyLabelRequired';
     public const CONTAINER_TRANSFER_KEY_REQUIRED = 'containerTransferKeyRequired';
+    public const CONTAINER_UNDERAGE = 'containerUnderage';
     public const CONTAINER_UNKNOWN_ACTION = 'containerUnknownAction';
     public const CONTAINER_UNKNOWN_FILE_ACTION = 'containerUnknownFileAction';
     public const CONTAINER_USAGE_WINDOW_INVALID = 'containerUsageWindowInvalid';
+    public const CONTAINER_VOLUME_ARCHIVE_INVALID = 'containerVolumeArchiveInvalid';
+    public const CONTAINER_VOLUME_ARCHIVE_REQUIRED = 'containerVolumeArchiveRequired';
+    public const CONTAINER_VOLUME_ARCHIVE_TOO_LARGE = 'containerVolumeArchiveTooLarge';
     public const CONTAINER_VOLUME_NAME_REQUIRED = 'containerVolumeNameRequired';
     public const CONTAINER_VOLUME_NOT_FOUND = 'containerVolumeNotFound';
     public const CONTAINER_VOLUME_SHRINK_FORBIDDEN = 'containerVolumeShrinkForbidden';
@@ -573,6 +653,16 @@ final class ErrorCodes
     public const DAMAGE_CLAIM_TOO_MANY_UPLOADS = 'damageClaimTooManyUploads';
     public const DAMAGE_CLAIM_UPLOAD_TOO_LARGE = 'damageClaimUploadTooLarge';
     public const DAMAGE_CLAIM_UPLOAD_TYPE_NOT_ALLOWED = 'damageClaimUploadTypeNotAllowed';
+    public const DATA_EXPORT_ALREADY_RUNNING = 'dataExportAlreadyRunning';
+    public const DATA_EXPORT_EXPIRED = 'dataExportExpired';
+    public const DATA_EXPORT_NOT_FOUND = 'dataExportNotFound';
+    public const DATA_EXPORT_NOT_READY = 'dataExportNotReady';
+    public const DATA_EXPORT_SCOPE_INVALID = 'dataExportScopeInvalid';
+    public const DATA_SWITCH_ALREADY_OPEN = 'dataSwitchAlreadyOpen';
+    public const DATA_SWITCH_NOT_CANCELLABLE = 'dataSwitchNotCancellable';
+    public const DATA_SWITCH_NOT_FOUND = 'dataSwitchNotFound';
+    public const DATA_SWITCH_RECEIPT_NOT_READY = 'dataSwitchReceiptNotReady';
+    public const DATA_SWITCH_SCOPE_UNSUPPORTED = 'dataSwitchScopeUnsupported';
     public const DATACENTER_ADD_ON_CATEGORY_MISMATCH = 'datacenterAddOnCategoryMismatch';
     public const DATACENTER_ADD_ON_KEY_EXISTS = 'datacenterAddOnKeyExists';
     public const DATACENTER_ADD_ON_NAME_REQUIRED = 'datacenterAddOnNameRequired';
@@ -682,10 +772,14 @@ final class ErrorCodes
     public const DOMAIN_ALREADY_EXISTS = 'domainAlreadyExists';
     public const DOMAIN_AND_CF_ZONE_ID_ARE_REQUIRED = 'domainAndCfZoneIdAreRequired';
     public const DOMAIN_AUTH2_REQUEST_FAILED = 'domainAuth2RequestFailed';
+    public const DOMAIN_AUTH_CODE_MISSING = 'domainAuthCodeMissing';
+    public const DOMAIN_AUTO_RENEW_NOT_SUPPORTED = 'domainAutoRenewNotSupported';
+    public const DOMAIN_AVAILABILITY_CHECK_FAILED = 'domainAvailabilityCheckFailed';
     public const DOMAIN_BLOCKED_BY_POLICY = 'domainBlockedByPolicy';
     public const DOMAIN_CLIENT_ID_AND_CLIENT_SECRET_ARE_REQUIRED = 'domainClientIdAndClientSecretAreRequired';
     public const DOMAIN_CONTACT_UPDATE_FAILED = 'domainContactUpdateFailed';
     public const DOMAIN_CURRENTLY_UNAVAILABLE = 'domainCurrentlyUnavailable';
+    public const DOMAIN_DNS_ZONE_CREATION_FAILED = 'domainDnsZoneCreationFailed';
     public const DOMAIN_ID_SUBDOMAIN_TYPE_AND_SERVICE_ID_ARE_REQUIRED = 'domainIdSubdomainTypeAndServiceIdAreRequired';
     public const DOMAIN_IS_NOT_VERIFIED_YET = 'domainIsNotVerifiedYet';
     public const DOMAIN_IS_REQUIRED = 'domainIsRequired';
@@ -695,6 +789,8 @@ final class ErrorCodes
     public const DOMAIN_NAME_IS_REQUIRED2 = 'domainNameIsRequired2';
     public const DOMAIN_NAME_IS_REQUIRED3 = 'domainNameIsRequired3';
     public const DOMAIN_NAMESERVER_UPDATE_FAILED = 'domainNameserverUpdateFailed';
+    public const DOMAIN_NAMESERVERS_MISSING = 'domainNameserversMissing';
+    public const DOMAIN_NO_OFFER_AVAILABLE = 'domainNoOfferAvailable';
     public const DOMAIN_NOT_FOUND = 'domainNotFound';
     public const DOMAIN_NOT_FOUND2 = 'domainNotFound2';
     public const DOMAIN_NOT_FOUND3 = 'domainNotFound3';
@@ -704,27 +800,42 @@ final class ErrorCodes
     public const DOMAIN_ORDER_COULD_NOT_BE_CREATED = 'domainOrderCouldNotBeCreated';
     public const DOMAIN_ORDER_COULD_NOT_BE_CREATED2 = 'domainOrderCouldNotBeCreated2';
     public const DOMAIN_ORDER_NOT_FOUND = 'domainOrderNotFound';
+    public const DOMAIN_ORDER_WITHDRAWN_BY_CUSTOMER = 'domainOrderWithdrawnByCustomer';
     public const DOMAIN_OWNER_CHANGE_FAILED = 'domainOwnerChangeFailed';
     public const DOMAIN_PARAMETER_IS_REQUIRED = 'domainParameterIsRequired';
     public const DOMAIN_PRICE_CAP_EXCEEDED = 'domainPriceCapExceeded';
     public const DOMAIN_PRICE_CATALOG_UNAVAILABLE = 'domainPriceCatalogUnavailable';
     public const DOMAIN_PROVIDER_ACTION_NOT_SUPPORTED = 'domainProviderActionNotSupported';
     public const DOMAIN_PROVIDER_NOT_CONFIGURED = 'domainProviderNotConfigured';
+    public const DOMAIN_PROVISIONING_DEADLINE_EXCEEDED = 'domainProvisioningDeadlineExceeded';
+    public const DOMAIN_PROVISIONING_FAILED = 'domainProvisioningFailed';
+    public const DOMAIN_PROVISIONING_NOT_ALLOWED = 'domainProvisioningNotAllowed';
     public const DOMAIN_PURCHASES_CAN_ONLY_BE_PAID_AS_A_SINGLE_ITEM_CHECKOUT_PLEASE_SELECT_ONLY = 'domainPurchasesCanOnlyBePaidAsASingleItemCheckoutPleaseSelectOnly';
     public const DOMAIN_PURCHASES_CAN_ONLY_BE_PAID_AS_A_SINGLE_ITEM_CHECKOUT_PLEASE_SELECT_ONLY2 = 'domainPurchasesCanOnlyBePaidAsASingleItemCheckoutPleaseSelectOnly2';
     public const DOMAIN_QUERY_PARAMETER_IS_REQUIRED = 'domainQueryParameterIsRequired';
+    public const DOMAIN_REGISTRANT_COUNTRY_NOT_ALLOWED = 'domainRegistrantCountryNotAllowed';
+    public const DOMAIN_REGISTRANT_MISSING = 'domainRegistrantMissing';
+    public const DOMAIN_REGISTRAR_REJECTED = 'domainRegistrarRejected';
+    public const DOMAIN_REGISTRATION_FAILED = 'domainRegistrationFailed';
     public const DOMAIN_REGISTRATION_NOT_FOUND = 'domainRegistrationNotFound';
     public const DOMAIN_RESELLER_PRICING_EMPTY = 'domainResellerPricingEmpty';
     public const DOMAIN_RESTORE_FAILED = 'domainRestoreFailed';
     public const DOMAIN_RESTORE_WINDOW_EXPIRED = 'domainRestoreWindowExpired';
+    public const DOMAIN_SERVICE_CREATION_FAILED = 'domainServiceCreationFailed';
     public const DOMAIN_SKRIME_PRICING_EMPTY = 'domainSkrimePricingEmpty';
+    public const DOMAIN_SUBSCRIPTION_CREATION_FAILED_AFTER_PAYMENT = 'domainSubscriptionCreationFailedAfterPayment';
     public const DOMAIN_TLD_NOT_ALLOWED = 'domainTldNotAllowed';
     public const DOMAIN_TLD_NOT_RESOLVABLE = 'domainTldNotResolvable';
     public const DOMAIN_TRADE_FAILED = 'domainTradeFailed';
+    public const DOMAIN_TRANSFER_AUTH_CODE_MISSING = 'domainTransferAuthCodeMissing';
     public const DOMAIN_TRANSFER_AUTH_CODE_REQUIRED = 'domainTransferAuthCodeRequired';
+    public const DOMAIN_TRANSFER_DOMAIN_IS_FREE = 'domainTransferDomainIsFree';
+    public const DOMAIN_TRANSFER_FAILED = 'domainTransferFailed';
     public const DOMAIN_TRANSFER_NOT_OFFERED = 'domainTransferNotOffered';
+    public const DOMAIN_UNAVAILABLE = 'domainUnavailable';
     public const DOMAIN_UNKNOWN_ACTION_TYPE = 'domainUnknownActionType';
     public const DOMAIN_UPDATE_FAILED = 'domainUpdateFailed';
+    public const DOMAIN_WITHDRAWAL_REFUND_FAILED = 'domainWithdrawalRefundFailed';
     public const DOMAINROBOT_LOGIN_FAILED = 'domainrobotLoginFailed';
     public const DOMAINROBOT_LOGIN_NO_TOKEN = 'domainrobotLoginNoToken';
     public const DOMAINROBOT_LOGIN_NOT_CONFIGURED = 'domainrobotLoginNotConfigured';
@@ -732,6 +843,7 @@ final class ErrorCodes
     public const DOMAINROBOT_PRICING_NO_DATA = 'domainrobotPricingNoData';
     public const DOWNGRADE_APPLIED = 'downgradeApplied';
     public const DOWNGRADE_APPLY_ERROR = 'downgradeApplyError';
+    public const DOWNGRADE_DISABLED = 'downgradeDisabled';
     public const DOWNGRADE_FOR_KEY_IS_NOT_ALLOWED_FOR_THIS_PRODUCT = 'downgradeForKeyIsNotAllowedForThisProduct';
     public const DOWNGRADE_FOR_KEY_IS_NOT_ALLOWED_FOR_THIS_PRODUCT2 = 'downgradeForKeyIsNotAllowedForThisProduct2';
     public const DOWNGRADE_MISSING_PARAMS = 'downgradeMissingParams';
@@ -1026,6 +1138,12 @@ final class ErrorCodes
     public const HOST_LINK_NOT_FOUND = 'hostLinkNotFound';
     public const HOST_REQUIRED = 'hostRequired';
     public const HOSTER_CHECK_PACKAGE_TYPE_UNRESOLVED = 'hosterCheckPackageTypeUnresolved';
+    public const IBAN_CHECKSUM = 'ibanChecksum';
+    public const IBAN_CONFIRMATION_MISMATCH = 'ibanConfirmationMismatch';
+    public const IBAN_COUNTRY_MISMATCH = 'ibanCountryMismatch';
+    public const IBAN_COUNTRY_NOT_ENABLED = 'ibanCountryNotEnabled';
+    public const IBAN_LENGTH = 'ibanLength';
+    public const IBAN_REQUIRED = 'ibanRequired';
     public const ID_AND_A_VALID_DECISION_ARE_REQUIRED = 'idAndAValidDecisionAreRequired';
     public const ID_REQUIRED = 'idRequired';
     public const IDEMPOTENCY_KEY_REQUIRED = 'idempotencyKeyRequired';
@@ -1299,6 +1417,7 @@ final class ErrorCodes
     public const IP_DNS_RECORD_NOT_FOUND = 'ipDnsRecordNotFound';
     public const IP_FLOW_METRICS_INVALID_IPV4 = 'ipFlowMetricsInvalidIpv4';
     public const IP_FLOW_METRICS_INVALID_OCTET = 'ipFlowMetricsInvalidOctet';
+    public const IP_NOT_ASSIGNED_TO_SERVICE = 'ipNotAssignedToService';
     public const IP_VERSION_OR_RESERVATION_ID_IS_REQUIRED = 'ipVersionOrReservationIdIsRequired';
     public const IPAM_INVALID_IPV4_BASE_ADDRESS = 'ipamInvalidIpv4BaseAddress';
     public const IPAM_INVALID_IPV4_CIDR = 'ipamInvalidIpv4Cidr';
@@ -1362,6 +1481,7 @@ final class ErrorCodes
     public const LOA_DOCUMENT_IS_REQUIRED = 'loaDocumentIsRequired';
     public const LOCAL_PART_DOMAIN_NAME_AND_PASSWORD_ARE_REQUIRED = 'localPartDomainNameAndPasswordAreRequired';
     public const LOCATION_ID_IS_REQUIRED_TO_IMPORT_NODES = 'locationIdIsRequiredToImportNodes';
+    public const LOCATION_UNAVAILABLE = 'locationUnavailable';
     public const LOCKOUT_DURATION_MUST_BE_BETWEEN1_AND1440_MINUTES = 'lockoutDurationMustBeBetween1And1440Minutes';
     public const LOCKOUT_THRESHOLD_MUST_BE_BETWEEN1_AND100 = 'lockoutThresholdMustBeBetween1And100';
     public const LOGGED_IN_SUCCESSFULLY = 'loggedInSuccessfully';
@@ -1399,6 +1519,20 @@ final class ErrorCodes
     public const MAXIMUM_OF_MAX_CONFIGS_AUTO_TOP_UP_CONFIGS_ALLOWED = 'maximumOfMaxConfigsAutoTopUpConfigsAllowed';
     public const MAXIMUM_OF_MAX_PASSKEYS_PER_USER_PASSKEYS_REACHED = 'maximumOfMaxPasskeysPerUserPasskeysReached';
     public const MESSAGE_IS_REQUIRED = 'messageIsRequired';
+    public const MIGRATION_CONFIG_INCOMPLETE = 'migrationConfigIncomplete';
+    public const MIGRATION_DOCUMENT_EMPTY = 'migrationDocumentEmpty';
+    public const MIGRATION_DOCUMENT_INVALID = 'migrationDocumentInvalid';
+    public const MIGRATION_DRIVER_MISSING = 'migrationDriverMissing';
+    public const MIGRATION_FETCH_FAILED = 'migrationFetchFailed';
+    public const MIGRATION_MAPPING_INVALID = 'migrationMappingInvalid';
+    public const MIGRATION_NOT_READY = 'migrationNotReady';
+    public const MIGRATION_ROW_FAILED = 'migrationRowFailed';
+    public const MIGRATION_RUN_ALREADY_RUNNING = 'migrationRunAlreadyRunning';
+    public const MIGRATION_SNAPSHOT_NOT_FOUND = 'migrationSnapshotNotFound';
+    public const MIGRATION_SOURCE_MISMATCH = 'migrationSourceMismatch';
+    public const MIGRATION_SOURCE_NOT_FOUND = 'migrationSourceNotFound';
+    public const MIGRATION_SOURCE_UNREACHABLE = 'migrationSourceUnreachable';
+    public const MIGRATION_UNSUPPORTED_TRANSPORT = 'migrationUnsupportedTransport';
     public const MINECRAFT_EULA_ACCEPT_FAILED = 'minecraftEulaAcceptFailed';
     public const MINECRAFT_EULA_LOAD_FAILED = 'minecraftEulaLoadFailed';
     public const MINECRAFT_PLAYER_ACTION_FAILED = 'minecraftPlayerActionFailed';
@@ -1622,8 +1756,16 @@ final class ErrorCodes
     public const ONLY_THE_OWNER_OF_THE_EXISTING_A_AAAA_RECORD_FOR_THIS_SUBDOMAIN_CAN_CREATE_THE_O2 = 'onlyTheOwnerOfTheExistingAAaaaRecordForThisSubdomainCanCreateTheO2';
     public const ONLY_THE_SERVICE_OWNER_OR_AN_ADMIN_MAY_SUSPEND_RESUME = 'onlyTheServiceOwnerOrAnAdminMaySuspendResume';
     public const ONLY_THE_SERVICE_OWNER_OR_AN_ADMIN_MAY_SUSPEND_RESUME2 = 'onlyTheServiceOwnerOrAnAdminMaySuspendResume2';
+    public const OPERATION_CONFLICT = 'operationConflict';
     public const ORDER_CANNOT_BE_CHANGED = 'orderCannotBeChanged';
+    public const ORDER_DECISION_ALREADY_OPEN = 'orderDecisionAlreadyOpen';
+    public const ORDER_DECISION_CLOSED = 'orderDecisionClosed';
+    public const ORDER_DECISION_ITEMS_REQUIRED = 'orderDecisionItemsRequired';
     public const ORDER_FAILED = 'orderFailed';
+    public const ORDER_NOT_FOUND = 'orderNotFound';
+    public const ORDER_NOT_PAID = 'orderNotPaid';
+    public const ORDER_NUMBER_FORMAT_INVALID = 'orderNumberFormatInvalid';
+    public const ORDER_REFUND_FAILED = 'orderRefundFailed';
     public const OTPAUTH_INVALID_STRING = 'otpauthInvalidString';
     public const OTPAUTH_UNKNOWN_TYPE = 'otpauthUnknownType';
     public const OWNER_TYPE_MUST_BE_SELF_OR_EXTERNAL = 'ownerTypeMustBeSelfOrExternal';
@@ -1769,6 +1911,7 @@ final class ErrorCodes
     public const PROVIDE_A_DOMAIN_OR_CHOOSE_A_CONNECTED_ZONE = 'provideADomainOrChooseAConnectedZone';
     public const PROVIDE_A_DOMAIN_OR_CHOOSE_A_CONNECTED_ZONE2 = 'provideADomainOrChooseAConnectedZone2';
     public const PROVIDER_ADAPTER_NOT_FOUND = 'providerAdapterNotFound';
+    public const PROVIDER_GLOBAL_RELEASE_NOT_SUPPORTED = 'providerGlobalReleaseNotSupported';
     public const PROVIDER_ID_AND_CLUSTER_ID_ARE_REQUIRED = 'providerIdAndClusterIdAreRequired';
     public const PROVIDER_ID_IS_REQUIRED = 'providerIdIsRequired';
     public const PROVIDER_ID_OR_REFERENCE_SERVICE_ID_REQUIRED = 'providerIdOrReferenceServiceIdRequired';
@@ -1838,6 +1981,13 @@ final class ErrorCodes
     public const PUBLIC_KEY_IS_TOO_LONG = 'publicKeyIsTooLong';
     public const PURCHASES_ARE_BLOCKED_DUE_TO_ADOPTION_DEADLINE_ENFORCEMENT = 'purchasesAreBlockedDueToAdoptionDeadlineEnforcement';
     public const PUSH_INVALID_SUBSCRIPTION_ENDPOINT = 'pushInvalidSubscriptionEndpoint';
+    public const QONTO_CREDITOR_MISSING = 'qontoCreditorMissing';
+    public const QONTO_NOT_CONFIGURED = 'qontoNotConfigured';
+    public const QONTO_REQUEST_FAILED = 'qontoRequestFailed';
+    public const QONTO_SCA_REQUIRED = 'qontoScaRequired';
+    public const QONTO_TRANSFERS_DISABLED = 'qontoTransfersDisabled';
+    public const QONTO_TWO_FACTOR_REQUIRED = 'qontoTwoFactorRequired';
+    public const QONTO_UNAVAILABLE = 'qontoUnavailable';
     public const QUANTITY_MUST_BE_GREATER_THAN_ZERO = 'quantityMustBeGreaterThanZero';
     public const QUARTER_AND_YEAR_ARE_REQUIRED = 'quarterAndYearAreRequired';
     public const QUARTER_AND_YEAR_ARE_REQUIRED2 = 'quarterAndYearAreRequired2';
@@ -1854,6 +2004,7 @@ final class ErrorCodes
     public const RATE_LIMIT_ONLY_ONE_GENERATED_KEY_EVERY2_MINUTES = 'rateLimitOnlyOneGeneratedKeyEvery2Minutes';
     public const RATE_LIMITED = 'rateLimited';
     public const RATING_MUST_BE_BETWEEN_RATING_MIN_AND_RATING_MAX = 'ratingMustBeBetweenRatingMinAndRatingMax';
+    public const RDNS_UNAVAILABLE = 'rdnsUnavailable';
     public const REACTIVATE_THIS_AUTO_TOP_UP_BY_CREATING_A_NEW_ONE = 'reactivateThisAutoTopUpByCreatingANewOne';
     public const REASON_REQUIRED10500_CHARACTERS = 'reasonRequired10500Characters';
     public const REASON_REQUIRED10500_CHARACTERS2 = 'reasonRequired10500Characters2';
@@ -1862,7 +2013,11 @@ final class ErrorCodes
     public const RECORD_TYPE_IS_NOT_ALLOWED_FOR_CUSTOMER_MANAGEMENT = 'recordTypeIsNotAllowedForCustomerManagement';
     public const RECURRING_VOUCHERS_ARE_ONLY_AVAILABLE_FOR_PERSONAL_BALANCE = 'recurringVouchersAreOnlyAvailableForPersonalBalance';
     public const RECURRING_VOUCHERS_ARE_ONLY_AVAILABLE_FOR_PERSONAL_BALANCE2 = 'recurringVouchersAreOnlyAvailableForPersonalBalance2';
+    public const REFERENCE_FORMAT_MISSING_CUSTOMER_NUMBER = 'referenceFormatMissingCustomerNumber';
     public const REFERENCE_SERVER_NOT_FOUND = 'referenceServerNotFound';
+    public const REFUND_CHOICE_INVALID = 'refundChoiceInvalid';
+    public const REFUND_REQUEST_ALREADY_RESOLVED = 'refundRequestAlreadyResolved';
+    public const REFUND_REQUEST_NOT_FOUND = 'refundRequestNotFound';
     public const REGISTRAR_NO_CONTACT_API = 'registrarNoContactApi';
     public const REGISTRAR_NO_EXPIRY_DATE = 'registrarNoExpiryDate';
     public const REGISTRATION_DISABLED_BUSINESS = 'registrationDisabledBusiness';
@@ -1900,6 +2055,9 @@ final class ErrorCodes
     public const REQUESTED_UPGRADE_CONFIGURATION_IS_CURRENTLY_UNAVAILABLE = 'requestedUpgradeConfigurationIsCurrentlyUnavailable';
     public const REQUIRED_COMPONENTS_OF_THE_SPECIAL_OFFER_ARE_MISSING_FROM_THE_CART = 'requiredComponentsOfTheSpecialOfferAreMissingFromTheCart';
     public const REQUIRED_COMPONENTS_OF_THE_SPECIAL_OFFER_ARE_MISSING_FROM_THE_CART2 = 'requiredComponentsOfTheSpecialOfferAreMissingFromTheCart2';
+    public const RESELLER_AUTH_FAILED = 'resellerAuthFailed';
+    public const RESELLER_THROTTLED = 'resellerThrottled';
+    public const RESELLER_UPSTREAM_FAILED = 'resellerUpstreamFailed';
     public const RESERVATION_ID_IS_REQUIRED = 'reservationIdIsRequired';
     public const RESERVATION_ID_IS_REQUIRED2 = 'reservationIdIsRequired2';
     public const RESERVATION_ID_QUERY_PARAM_IS_REQUIRED = 'reservationIdQueryParamIsRequired';
@@ -1932,9 +2090,23 @@ final class ErrorCodes
     public const SELECTED_PROVIDER_UNAVAILABLE = 'selectedProviderUnavailable';
     public const SELFIE_FRONT_AND_BACK_ARE_REQUIRED = 'selfieFrontAndBackAreRequired';
     public const SELFIE_FRONT_AND_BACK_ARE_REQUIRED2 = 'selfieFrontAndBackAreRequired2';
+    public const SEPA_ADDRESS_REQUIRED = 'sepaAddressRequired';
+    public const SEPA_CREDIT_CHECK_REQUIRED = 'sepaCreditCheckRequired';
+    public const SEPA_DEBTOR_NAME_REQUIRED = 'sepaDebtorNameRequired';
     public const SEPA_DETAILS_NOT_CONFIGURED = 'sepaDetailsNotConfigured';
+    public const SEPA_IDENT_REQUIRED = 'sepaIdentRequired';
     public const SEPA_IS_ONLY_AVAILABLE_FOR_BALANCE_TOP_UP_NOT_FOR_INVOICE_PAYMENT = 'sepaIsOnlyAvailableForBalanceTopUpNotForInvoicePayment';
+    public const SEPA_MANDATE_NOT_FOUND = 'sepaMandateNotFound';
+    public const SEPA_MANDATE_ORIGINAL_INVALID = 'sepaMandateOriginalInvalid';
+    public const SEPA_MANDATE_ORIGINAL_UNAVAILABLE = 'sepaMandateOriginalUnavailable';
+    public const SEPA_MANDATE_REQUIRED = 'sepaMandateRequired';
+    public const SEPA_MIN_AGE_REQUIRED = 'sepaMinAgeRequired';
+    public const SEPA_SIGNATURE_REQUIRED = 'sepaSignatureRequired';
+    public const SEPA_TERMS_REQUIRED = 'sepaTermsRequired';
     public const SEPA_TOP_UP_IS_NOT_AVAILABLE = 'sepaTopUpIsNotAvailable';
+    public const SEPA_VOP_CORRECTION_REQUIRED = 'sepaVopCorrectionRequired';
+    public const SEPA_VOP_NOT_POSSIBLE = 'sepaVopNotPossible';
+    public const SEPA_VOP_REJECTED = 'sepaVopRejected';
     public const SERVER_CONFIGURATION_INCOMPLETE = 'serverConfigurationIncomplete';
     public const SERVER_CONFIGURATION_INVALID = 'serverConfigurationInvalid';
     public const SERVER_ID_REQUIRED_FOR_ATTACH = 'serverIdRequiredForAttach';
@@ -2183,6 +2355,10 @@ final class ErrorCodes
     public const TEMPLATES_MUST_BE_AN_ARRAY = 'templatesMustBeAnArray';
     public const TENANT_NAME_REQUIRED = 'tenantNameRequired';
     public const TENANT_NOT_FOUND = 'tenantNotFound';
+    public const TENANT_PURGE_ALREADY_SCHEDULED = 'tenantPurgeAlreadyScheduled';
+    public const TENANT_PURGE_CONFIRMATION_MISMATCH = 'tenantPurgeConfirmationMismatch';
+    public const TENANT_PURGE_NOT_SCHEDULED = 'tenantPurgeNotScheduled';
+    public const TENANT_PURGE_WINDOW_EXPIRED = 'tenantPurgeWindowExpired';
     public const TENANT_REQUIRED = 'tenantRequired';
     public const TENANT_STILL_HAS_SUBSCRIPTIONS = 'tenantStillHasSubscriptions';
     public const TENANT_STILL_HAS_USERS = 'tenantStillHasUsers';
@@ -2236,6 +2412,10 @@ final class ErrorCodes
     public const TICKET_IS_CLOSED_RE_OPEN_THE_TICKET_TO_ADD_A_REPLY = 'ticketIsClosedReOpenTheTicketToAddAReply';
     public const TICKET_NOT_FOUND = 'ticketNotFound';
     public const TICKET_NOT_FOUND_OR_NOT_OWNED_BY_YOU = 'ticketNotFoundOrNotOwnedByYou';
+    public const TICKET_SECURE_ATTACHMENT_CONSUMED = 'ticketSecureAttachmentConsumed';
+    public const TICKET_SECURE_ATTACHMENT_INVALID = 'ticketSecureAttachmentInvalid';
+    public const TICKET_SECURE_ATTACHMENT_NOT_FOUND = 'ticketSecureAttachmentNotFound';
+    public const TICKET_SECURE_ATTACHMENT_TOO_LARGE = 'ticketSecureAttachmentTooLarge';
     public const TO_R_SWITCH_NOT_FOUND = 'toRSwitchNotFound';
     public const TOKEN_AND_PASSWORD_ARE_REQUIRED = 'tokenAndPasswordAreRequired';
     public const TOKEN_IS_REQUIRED = 'tokenIsRequired';
@@ -2265,11 +2445,18 @@ final class ErrorCodes
     public const TOTP_AUTHENTICATOR_IS_NOT_SET_UP = 'totpAuthenticatorIsNotSetUp';
     public const TRAFFIC_CANNOT_BE_BELOW_PRODUCT_BASE_BASE_TRAFFIC_TB_TB = 'trafficCannotBeBelowProductBaseBaseTrafficTbTb';
     public const TRAFFIC_DATA_NOT_AVAILABLE_FOR_THIS_PROVIDER = 'trafficDataNotAvailableForThisProvider';
+    public const TRANSFER_ACCEPTANCE_REQUIRED = 'transferAcceptanceRequired';
+    public const TRANSFER_ALREADY_ACCEPTED = 'transferAlreadyAccepted';
     public const TRANSFER_ALREADY_PENDING = 'transferAlreadyPending';
     public const TRANSFER_DEADLINE_PASSED = 'transferDeadlinePassed';
     public const TRANSFER_DEADLINE_TOO_LONG = 'transferDeadlineTooLong';
     public const TRANSFER_DECISION_NOT_FOUND = 'transferDecisionNotFound';
+    public const TRANSFER_LEGAL_CONSENT_REQUIRED = 'transferLegalConsentRequired';
     public const TRANSFER_NO_LONGER_PENDING = 'transferNoLongerPending';
+    public const TRANSFER_NO_RECIPIENTS = 'transferNoRecipients';
+    public const TRANSFER_NOT_PENDING = 'transferNotPending';
+    public const TRANSFER_OFFER_INVALID = 'transferOfferInvalid';
+    public const TRANSFER_START_IN_PAST = 'transferStartInPast';
     public const TRANSFER_TENANT_MISMATCH = 'transferTenantMismatch';
     public const TRANSFER_TENANTS_MUST_DIFFER = 'transferTenantsMustDiffer';
     public const TRANSFER_TENANTS_REQUIRED = 'transferTenantsRequired';
@@ -2351,9 +2538,11 @@ final class ErrorCodes
     public const VALID_PAY_PAL_EMAIL_IS_REQUIRED = 'validPayPalEmailIsRequired';
     public const VALID_START_DATE_AND_END_DATE_ARE_REQUIRED_FOR_MAINTENANCE = 'validStartDateAndEndDateAreRequiredForMaintenance';
     public const VALID_STATUS_REQUIRED_NEW_READ_ARCHIVED = 'validStatusRequiredNewReadArchived';
+    public const VALIDATION_DESCRIPTION_TOO_LONG = 'validationDescriptionTooLong';
     public const VALIDATION_FAILED = 'validationFailed';
     public const VALIDATION_FAILED_FOR_EGG_VARIABLES = 'validationFailedForEggVariables';
     public const VALIDATION_FAILED_FOR_PROVIDER_EGG_VARIABLES = 'validationFailedForProviderEggVariables';
+    public const VALIDATION_NAME_TOO_LONG = 'validationNameTooLong';
     public const VALUE_MUST_BE_A_POSITIVE_NUMBER = 'valueMustBeAPositiveNumber';
     public const VERIFICATION_CODE_AND_PASSWORD_ARE_REQUIRED = 'verificationCodeAndPasswordAreRequired';
     public const VERIFICATION_CODE_IS_REQUIRED = 'verificationCodeIsRequired';
@@ -2385,10 +2574,13 @@ final class ErrorCodes
     public const VOUCHER_WITHDRAWAL_REFUND_FAILED = 'voucherWithdrawalRefundFailed';
     public const VOUCHERS_COULD_NOT_BE_LOADED = 'vouchersCouldNotBeLoaded';
     public const VOUCHERS_COULD_NOT_BE_LOADED2 = 'vouchersCouldNotBeLoaded2';
+    public const WALLET_WATCH_ACTIVE = 'walletWatchActive';
+    public const WALLET_WATCH_NOT_ENABLED = 'walletWatchNotEnabled';
     public const WEB_PUSH_IS_ONLY_AVAILABLE_WITH_ELIZON = 'webPushIsOnlyAvailableWithElizon';
     public const WEB_PUSH_IS_ONLY_AVAILABLE_WITH_ELIZON2 = 'webPushIsOnlyAvailableWithElizon2';
     public const WEBAUTHN_AUTHENTICATION_FAILED = 'webauthnAuthenticationFailed';
     public const WEBAUTHN_REGISTRATION_FAILED = 'webauthnRegistrationFailed';
+    public const WEBHOOK_SECRET_NOT_CONFIGURED = 'webhookSecretNotConfigured';
     public const WEEKDAYS_MODE_REQUIRES_AT_LEAST_ONE_WEEKDAY = 'weekdaysModeRequiresAtLeastOneWeekday';
     public const WHOIS_PRIVACY_NOT_EDITABLE_IN_STATUS = 'whoisPrivacyNotEditableInStatus';
     public const WHOIS_QUERY_FAILED = 'whoisQueryFailed';
@@ -2397,6 +2589,7 @@ final class ErrorCodes
     public const WITHDRAW_ONLY_DOMAIN_ORDERS = 'withdrawOnlyDomainOrders';
     public const WITHDRAWAL_ALREADY_CANCELED = 'withdrawalAlreadyCanceled';
     public const WITHDRAWAL_CONTRACT_NOT_ALLOWED = 'withdrawalContractNotAllowed';
+    public const WITHDRAWAL_DECLARATION_REQUIRED = 'withdrawalDeclarationRequired';
     public const WITHDRAWAL_DISABLED = 'withdrawalDisabled';
     public const WITHDRAWAL_EXPIRED = 'withdrawalExpired';
     public const WITHDRAWAL_SUBSCRIPTION_NOT_FOUND = 'withdrawalSubscriptionNotFound';
@@ -2416,6 +2609,7 @@ final class ErrorCodes
     public const YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_PLEASE_CONTACT_SUPPORT = 'yourAccountHasBeenSuspendedPleaseContactSupport';
     public const YOUR_EMAIL_IS_NOT_AUTHORIZED_FOR_THIS_OFFER = 'yourEmailIsNotAuthorizedForThisOffer';
     public const ZONE_HANDLE_NOT_SUPPORTED = 'zoneHandleNotSupported';
+    public const APPEARANCE_MANAGED_BY_THEME = 'appearanceManagedByTheme';
 
     /** @return list<string> */
     public static function all(): array
@@ -2449,6 +2643,7 @@ final class ErrorCodes
             self::ACCOUNT_NOT_LINKED_TO_THIS_PROVIDER,
             self::ACCOUNT_SUSPENDED,
             self::ACCOUNT_SUSPENDED2,
+            self::ACCOUNT_TYPE_CHANGE_CONFIRMATION_REQUIRED,
             self::ACTION_COULD_NOT_BE_LOADED,
             self::ACTION_COULD_NOT_BE_LOADED2,
             self::ACTION_FAILED,
@@ -2456,6 +2651,7 @@ final class ErrorCodes
             self::ACTION_MUST_BE_APPROVED_OR_DECLINED,
             self::ACTION_NOT_IMPLEMENTED,
             self::ACTION_NOT_IMPLEMENTED2,
+            self::ACTION_UNSUPPORTED,
             self::ACTIVE_AUTO_TOP_UPS_MUST_BE_RECREATED_TO_CHANGE_THE_AMOUNT,
             self::ACTIVE_SESSION_COUNT,
             self::ADDRESS_AND_GOTO_ARE_REQUIRED,
@@ -2475,6 +2671,7 @@ final class ErrorCodes
             self::ADMIN_SCHEDULED_PERCENT_DISCOUNT_ADDITIONAL_MONTHS_AFTER_FIRST_DISCOUNTE,
             self::ADMIN_SCHEDULED_PERCENT_DISCOUNT_MUST_BE_AN_OBJECT_OR_NULL,
             self::ADMIN_SCHEDULED_PERCENT_DISCOUNT_PERCENT_MUST_BE_BETWEEN0_AND100,
+            self::ADMIN_TWO_FACTOR_REQUIRED,
             self::ADMIN_UPGRADE_EXCEEDS_CATEGORY_LIMIT,
             self::ADMIN_UPGRADE_MIXED_DIRECTION_NOT_ALLOWED,
             self::ADMINS_CANNOT_BE_DELETED,
@@ -2535,6 +2732,7 @@ final class ErrorCodes
             self::AN_OPERATION_IS_ALREADY_RUNNING_ON_THIS_VM_A_RESTORE_IS_ONLY_POSSIBLE_ONCE_IT_C2,
             self::AN_OPERATION_IS_ALREADY_RUNNING_ON_THIS_VM_ANOTHER_BACKUP_CAN_ONLY_BE_STARTED_O,
             self::AN_OPERATION_IS_ALREADY_RUNNING_ON_THIS_VM_ANOTHER_BACKUP_CAN_ONLY_BE_STARTED_O2,
+            self::ANALYTICS_GEO_REFRESH_FAILED,
             self::API_ERROR_UNKNOWN,
             self::API_KEY_ID_IS_REQUIRED,
             self::API_KEY_LIMIT_REACHED_FOR_YOUR_ACCOUNT,
@@ -2572,6 +2770,7 @@ final class ErrorCodes
             self::AUTO_TOPUP_DAY_LOCKED_BY_MOLLIE,
             self::AUTO_TOPUP_INVALID_TIMEZONE,
             self::AUTO_TOPUP_NEXT_CHARGE_DATE_FAILED,
+            self::AUTO_TOPUP_THRESHOLD_INVALID,
             self::AUTOMATIC_CAPACITY_IS_ONLY_AVAILABLE_FOR_PROXMOX_PRODUCTS,
             self::AUTOMATIC_CAPACITY_IS_ONLY_AVAILABLE_FOR_PROXMOX_PRODUCTS2,
             self::AUTOPAY_CANNOT_BE_ENABLED_ACCOUNT_IS_LOCKED_BY_PARENTAL_CONTROLS,
@@ -2582,9 +2781,14 @@ final class ErrorCodes
             self::BACKUP_DELETION_NOT_SUPPORTED_FOR_THIS_PROVIDER,
             self::BACKUP_DOWNLOAD_NOT_SUPPORTED_FOR_THIS_PROVIDER,
             self::BACKUP_RESTORE_NOT_SUPPORTED_FOR_THIS_PROVIDER,
+            self::BACKUP_UPGRADE_LIMIT_EXCEEDED,
+            self::BACKUP_UPGRADE_NOT_ENABLED,
+            self::BACKUP_UPGRADE_ONLY_INCREASES,
             self::BACKUPS_NOT_SUPPORTED_FOR_THIS_PROVIDER,
             self::BALANCE_MUST_BE_A_VALID_NUMBER,
             self::BALANCE_MUST_BE_A_VALID_NUMBER2,
+            self::BIC_INVALID,
+            self::BIC_REQUIRED,
             self::BILLING_ADDRESS_IS_REQUIRED,
             self::BILLING_ADDRESS_NOT_FOUND,
             self::BILLING_ADDRESS_NOT_FOUND_OR_UNAUTHORIZED,
@@ -2746,6 +2950,7 @@ final class ErrorCodes
             self::COMPANY_NOT_ACTIVE,
             self::COMPANY_NOT_FOUND,
             self::COMPANY_TENANT_REQUIRED,
+            self::COMPANY_TRANSFER_ALREADY_ACCEPTED,
             self::COMPANY_TRANSFER_ALREADY_PENDING,
             self::COMPANY_TRANSFER_DEADLINE_PASSED,
             self::COMPANY_TRANSFER_NO_LONGER_PENDING,
@@ -2771,16 +2976,17 @@ final class ErrorCodes
             self::CONTAINER_API_KEY_REQUIRED,
             self::CONTAINER_API_KEY_SCOPES_REQUIRED,
             self::CONTAINER_BACKEND_NAME_REQUIRED,
-            self::CONTAINER_BACKUP_NOT_DOWNLOADABLE,
-            self::CONTAINER_BACKUP_NOT_FOUND,
             self::CONTAINER_BACKUP_KEEP_INVALID,
             self::CONTAINER_BACKUP_LIMIT_REACHED,
+            self::CONTAINER_BACKUP_NOT_DOWNLOADABLE,
+            self::CONTAINER_BACKUP_NOT_FOUND,
             self::CONTAINER_BACKUP_RETENTION_INVALID,
             self::CONTAINER_BACKUP_TIMEZONE_INVALID,
             self::CONTAINER_BILLING_CYCLE_MISSING,
             self::CONTAINER_BILLING_MISSING,
             self::CONTAINER_BILLING_OWNER_MISSING,
             self::CONTAINER_BILLING_REQUIRED,
+            self::CONTAINER_BLOCKED,
             self::CONTAINER_BUSINESS_ONLY,
             self::CONTAINER_CERTIFICATE_INVALID,
             self::CONTAINER_CERTIFICATE_KEY_INVALID,
@@ -2788,6 +2994,13 @@ final class ErrorCodes
             self::CONTAINER_COMPOSE_YAML_REQUIRED,
             self::CONTAINER_CONSOLE_COMMAND_FAILED,
             self::CONTAINER_CONSOLE_COMMAND_REQUIRED,
+            self::CONTAINER_COST_CENTER_NAME_REQUIRED,
+            self::CONTAINER_COST_CENTER_NOT_FOUND,
+            self::CONTAINER_COST_CENTER_TARGET_INVALID,
+            self::CONTAINER_CREDIT_CHECK_REQUIRED,
+            self::CONTAINER_CREDIT_LIMIT_ADMIN_ONLY,
+            self::CONTAINER_CREDIT_LIMIT_BUSINESS_ONLY,
+            self::CONTAINER_CREDIT_LIMIT_REASON_REQUIRED,
             self::CONTAINER_DATABASE_HOST_REQUIRED,
             self::CONTAINER_DATABASE_NAME_REQUIRED,
             self::CONTAINER_DATABASE_PORT_INVALID,
@@ -2812,11 +3025,13 @@ final class ErrorCodes
             self::CONTAINER_GIT_REPO_REQUIRED,
             self::CONTAINER_GIT_SOURCE_NAME_REQUIRED,
             self::CONTAINER_GIT_TOKEN_REQUIRED,
+            self::CONTAINER_GLOBAL_TENANT_UNDELETABLE,
             self::CONTAINER_HOST_PORT_INVALID,
             self::CONTAINER_HOST_PORT_TAKEN,
             self::CONTAINER_HOSTNAME_INVALID,
             self::CONTAINER_HOSTNAME_REQUIRED,
             self::CONTAINER_IMAGE_DIGEST_INVALID,
+            self::CONTAINER_IMAGE_REFERENCE_INVALID,
             self::CONTAINER_IMAGE_REFERENCE_REQUIRED,
             self::CONTAINER_IMPORT_FAILED,
             self::CONTAINER_INTERCONNECT_NEEDS_TWO_PODS,
@@ -2824,9 +3039,12 @@ final class ErrorCodes
             self::CONTAINER_INVALID_PATH,
             self::CONTAINER_INVOICE_NOT_ENABLED,
             self::CONTAINER_IP_ADDRESS_INVALID,
+            self::CONTAINER_IP_ADDRESS_NOT_AVAILABLE,
             self::CONTAINER_IP_ADDRESS_NOT_FOUND,
+            self::CONTAINER_IP_ADDRESS_POOL_EMPTY,
             self::CONTAINER_IP_ADDRESS_REQUIRED,
             self::CONTAINER_IP_ADDRESS_TAKEN,
+            self::CONTAINER_LISTENER_CREATE_FAILED,
             self::CONTAINER_LISTENER_NAME_REQUIRED,
             self::CONTAINER_LISTENER_NODE_REQUIRED,
             self::CONTAINER_LOGS_DB_HINT,
@@ -2843,12 +3061,32 @@ final class ErrorCodes
             self::CONTAINER_NO_WORKER_IN_REGION,
             self::CONTAINER_NOT_RUNNING,
             self::CONTAINER_NOT_RUNNING_DEPLOY_FIRST,
+            self::CONTAINER_NOTIFICATION_CHANNEL_NOT_FOUND,
+            self::CONTAINER_NOTIFICATION_CHAT_REQUIRED,
+            self::CONTAINER_NOTIFICATION_KIND_INVALID,
+            self::CONTAINER_NOTIFICATION_TOKEN_INVALID,
+            self::CONTAINER_NOTIFICATION_URL_INVALID,
             self::CONTAINER_OVERDUE_ACTION_BLOCKED,
+            self::CONTAINER_PACKAGE_NOT_FOUND,
             self::CONTAINER_PATH_REQUIRED,
             self::CONTAINER_PERMISSION_DENIED,
+            self::CONTAINER_PLATFORM_BUCKET_MISSING,
+            self::CONTAINER_POD_NOT_READY,
+            self::CONTAINER_POD_POWER_ACTION_FAILED,
+            self::CONTAINER_POD_POWER_ACTION_TIMEOUT,
             self::CONTAINER_PORT_FORWARD_NOT_FOUND,
             self::CONTAINER_PORT_FORWARD_NOT_NEEDED_ON_FLOATING,
             self::CONTAINER_PORT_NOT_FOUND,
+            self::CONTAINER_PRICE_AMOUNT_INVALID,
+            self::CONTAINER_PRICE_CHANGE_DEADLINE_PASSED,
+            self::CONTAINER_PRICE_CHANGE_DECISION_INVALID,
+            self::CONTAINER_PRICE_CHANGE_EMPTY,
+            self::CONTAINER_PRICE_CHANGE_NOT_FOUND,
+            self::CONTAINER_PRICE_KEY_UNKNOWN,
+            self::CONTAINER_PRICE_LIST_NAME_REQUIRED,
+            self::CONTAINER_PRICE_LIST_NOT_FOUND,
+            self::CONTAINER_PROJECT_LIMIT_INVALID,
+            self::CONTAINER_PROJECT_LIMIT_REACHED,
             self::CONTAINER_PROJECT_NAME_REQUIRED,
             self::CONTAINER_PROJECT_NOT_FOUND,
             self::CONTAINER_PROJECT_NOT_PROVISIONED,
@@ -2856,13 +3094,26 @@ final class ErrorCodes
             self::CONTAINER_RDNS_NO_REVERSE_ZONE,
             self::CONTAINER_REGION_API_KEY_MISSING,
             self::CONTAINER_REGION_UNAVAILABLE,
+            self::CONTAINER_REGISTRY_ACCESS_DENIED,
+            self::CONTAINER_RELAY_HEALTH_PATH_INVALID,
+            self::CONTAINER_RELAY_MEMBER_NOT_ATTACHED,
+            self::CONTAINER_RELAY_NAME_REQUIRED,
+            self::CONTAINER_RELAY_NOT_FOUND,
+            self::CONTAINER_RELAY_PORT_INVALID,
+            self::CONTAINER_RELAY_PROTOCOL_INVALID,
+            self::CONTAINER_RESTART_ATTEMPTS_INVALID,
+            self::CONTAINER_RESTART_WINDOW_INVALID,
             self::CONTAINER_REVISION_NOT_FOUND,
             self::CONTAINER_REVISION_PINNED,
+            self::CONTAINER_ROLLOUT_STEP_SECONDS_INVALID,
+            self::CONTAINER_ROLLOUT_STEPS_INVALID,
             self::CONTAINER_RUNTIME_GROUP_NAME_REQUIRED,
             self::CONTAINER_RUNTIME_GROUP_SLUG_INVALID,
             self::CONTAINER_SCHEDULE_ACTIONS_REQUIRED,
             self::CONTAINER_SCHEDULE_CRON_INVALID,
             self::CONTAINER_SCHEDULE_NAME_REQUIRED,
+            self::CONTAINER_SERVICE_CLASS_UNKNOWN,
+            self::CONTAINER_SERVICE_MISSING_SUBSCRIPTION,
             self::CONTAINER_SERVICE_NOT_ON_CONTROL_PLANE,
             self::CONTAINER_SERVICE_POD_MISSING,
             self::CONTAINER_SSH_KEY_DUPLICATE,
@@ -2870,6 +3121,17 @@ final class ErrorCodes
             self::CONTAINER_SSH_KEY_INVALID,
             self::CONTAINER_SSH_KEY_NAME_REQUIRED,
             self::CONTAINER_SSH_KEY_NOT_FOUND,
+            self::CONTAINER_STORAGE_BACKEND_MISSING,
+            self::CONTAINER_STORAGE_BACKEND_UNAVAILABLE,
+            self::CONTAINER_STORAGE_BUCKET_INVALID,
+            self::CONTAINER_STORAGE_BUCKET_REQUIRED,
+            self::CONTAINER_STORAGE_CREDENTIALS_REQUIRED,
+            self::CONTAINER_STORAGE_ENDPOINT_INVALID,
+            self::CONTAINER_STORAGE_ENDPOINT_REQUIRED,
+            self::CONTAINER_STORAGE_OBJECT_NOT_FOUND,
+            self::CONTAINER_STORAGE_PREFIX_INVALID,
+            self::CONTAINER_STORAGE_TARGET_NAME_REQUIRED,
+            self::CONTAINER_STORAGE_TARGET_NOT_FOUND,
             self::CONTAINER_SUB_TENANT_NESTING_FORBIDDEN,
             self::CONTAINER_TARGET_IP_REQUIRED,
             self::CONTAINER_TARGET_NODE_REQUIRED,
@@ -2877,23 +3139,35 @@ final class ErrorCodes
             self::CONTAINER_TEMPLATE_DEFINITION_REQUIRED,
             self::CONTAINER_TEMPLATE_DEPLOY_FAILED,
             self::CONTAINER_TEMPLATE_FEED_SIGNATURE_REQUIRED,
+            self::CONTAINER_TEMPLATE_ID_REQUIRED,
             self::CONTAINER_TEMPLATE_NAME_REQUIRED,
             self::CONTAINER_TEMPLATE_NOT_FOUND,
             self::CONTAINER_TEMPLATE_NOT_PUBLISHED,
             self::CONTAINER_TEMPLATE_SCHEMA_INVALID,
+            self::CONTAINER_TEMPLATE_SOURCE_REQUIRED,
             self::CONTAINER_TEMPLATE_VERSION_REQUIRED,
             self::CONTAINER_TEMPLATES_DISABLED,
             self::CONTAINER_TEMPLATES_LOAD_FAILED,
             self::CONTAINER_TENANT_CREATE_FAILED,
+            self::CONTAINER_TENANT_LIMIT_INVALID,
+            self::CONTAINER_TENANT_LIMIT_REACHED,
             self::CONTAINER_TENANT_NAME_REQUIRED,
             self::CONTAINER_TENANT_NOT_ACCESSIBLE,
+            self::CONTAINER_TENANT_NOT_EMPTY,
+            self::CONTAINER_TENANT_REQUIRES_PLUS,
+            self::CONTAINER_TERMS_NOT_ACCEPTED,
             self::CONTAINER_TOKEN_AMOUNT_INVALID,
             self::CONTAINER_TOKEN_CREDIT_LIMIT_REACHED,
+            self::CONTAINER_TOKEN_WALLETS_DISABLED,
             self::CONTAINER_TRANSFER_KEY_LABEL_REQUIRED,
             self::CONTAINER_TRANSFER_KEY_REQUIRED,
+            self::CONTAINER_UNDERAGE,
             self::CONTAINER_UNKNOWN_ACTION,
             self::CONTAINER_UNKNOWN_FILE_ACTION,
             self::CONTAINER_USAGE_WINDOW_INVALID,
+            self::CONTAINER_VOLUME_ARCHIVE_INVALID,
+            self::CONTAINER_VOLUME_ARCHIVE_REQUIRED,
+            self::CONTAINER_VOLUME_ARCHIVE_TOO_LARGE,
             self::CONTAINER_VOLUME_NAME_REQUIRED,
             self::CONTAINER_VOLUME_NOT_FOUND,
             self::CONTAINER_VOLUME_SHRINK_FORBIDDEN,
@@ -2986,6 +3260,16 @@ final class ErrorCodes
             self::DAMAGE_CLAIM_TOO_MANY_UPLOADS,
             self::DAMAGE_CLAIM_UPLOAD_TOO_LARGE,
             self::DAMAGE_CLAIM_UPLOAD_TYPE_NOT_ALLOWED,
+            self::DATA_EXPORT_ALREADY_RUNNING,
+            self::DATA_EXPORT_EXPIRED,
+            self::DATA_EXPORT_NOT_FOUND,
+            self::DATA_EXPORT_NOT_READY,
+            self::DATA_EXPORT_SCOPE_INVALID,
+            self::DATA_SWITCH_ALREADY_OPEN,
+            self::DATA_SWITCH_NOT_CANCELLABLE,
+            self::DATA_SWITCH_NOT_FOUND,
+            self::DATA_SWITCH_RECEIPT_NOT_READY,
+            self::DATA_SWITCH_SCOPE_UNSUPPORTED,
             self::DATACENTER_ADD_ON_CATEGORY_MISMATCH,
             self::DATACENTER_ADD_ON_KEY_EXISTS,
             self::DATACENTER_ADD_ON_NAME_REQUIRED,
@@ -3095,10 +3379,14 @@ final class ErrorCodes
             self::DOMAIN_ALREADY_EXISTS,
             self::DOMAIN_AND_CF_ZONE_ID_ARE_REQUIRED,
             self::DOMAIN_AUTH2_REQUEST_FAILED,
+            self::DOMAIN_AUTH_CODE_MISSING,
+            self::DOMAIN_AUTO_RENEW_NOT_SUPPORTED,
+            self::DOMAIN_AVAILABILITY_CHECK_FAILED,
             self::DOMAIN_BLOCKED_BY_POLICY,
             self::DOMAIN_CLIENT_ID_AND_CLIENT_SECRET_ARE_REQUIRED,
             self::DOMAIN_CONTACT_UPDATE_FAILED,
             self::DOMAIN_CURRENTLY_UNAVAILABLE,
+            self::DOMAIN_DNS_ZONE_CREATION_FAILED,
             self::DOMAIN_ID_SUBDOMAIN_TYPE_AND_SERVICE_ID_ARE_REQUIRED,
             self::DOMAIN_IS_NOT_VERIFIED_YET,
             self::DOMAIN_IS_REQUIRED,
@@ -3108,6 +3396,8 @@ final class ErrorCodes
             self::DOMAIN_NAME_IS_REQUIRED2,
             self::DOMAIN_NAME_IS_REQUIRED3,
             self::DOMAIN_NAMESERVER_UPDATE_FAILED,
+            self::DOMAIN_NAMESERVERS_MISSING,
+            self::DOMAIN_NO_OFFER_AVAILABLE,
             self::DOMAIN_NOT_FOUND,
             self::DOMAIN_NOT_FOUND2,
             self::DOMAIN_NOT_FOUND3,
@@ -3117,27 +3407,42 @@ final class ErrorCodes
             self::DOMAIN_ORDER_COULD_NOT_BE_CREATED,
             self::DOMAIN_ORDER_COULD_NOT_BE_CREATED2,
             self::DOMAIN_ORDER_NOT_FOUND,
+            self::DOMAIN_ORDER_WITHDRAWN_BY_CUSTOMER,
             self::DOMAIN_OWNER_CHANGE_FAILED,
             self::DOMAIN_PARAMETER_IS_REQUIRED,
             self::DOMAIN_PRICE_CAP_EXCEEDED,
             self::DOMAIN_PRICE_CATALOG_UNAVAILABLE,
             self::DOMAIN_PROVIDER_ACTION_NOT_SUPPORTED,
             self::DOMAIN_PROVIDER_NOT_CONFIGURED,
+            self::DOMAIN_PROVISIONING_DEADLINE_EXCEEDED,
+            self::DOMAIN_PROVISIONING_FAILED,
+            self::DOMAIN_PROVISIONING_NOT_ALLOWED,
             self::DOMAIN_PURCHASES_CAN_ONLY_BE_PAID_AS_A_SINGLE_ITEM_CHECKOUT_PLEASE_SELECT_ONLY,
             self::DOMAIN_PURCHASES_CAN_ONLY_BE_PAID_AS_A_SINGLE_ITEM_CHECKOUT_PLEASE_SELECT_ONLY2,
             self::DOMAIN_QUERY_PARAMETER_IS_REQUIRED,
+            self::DOMAIN_REGISTRANT_COUNTRY_NOT_ALLOWED,
+            self::DOMAIN_REGISTRANT_MISSING,
+            self::DOMAIN_REGISTRAR_REJECTED,
+            self::DOMAIN_REGISTRATION_FAILED,
             self::DOMAIN_REGISTRATION_NOT_FOUND,
             self::DOMAIN_RESELLER_PRICING_EMPTY,
             self::DOMAIN_RESTORE_FAILED,
             self::DOMAIN_RESTORE_WINDOW_EXPIRED,
+            self::DOMAIN_SERVICE_CREATION_FAILED,
             self::DOMAIN_SKRIME_PRICING_EMPTY,
+            self::DOMAIN_SUBSCRIPTION_CREATION_FAILED_AFTER_PAYMENT,
             self::DOMAIN_TLD_NOT_ALLOWED,
             self::DOMAIN_TLD_NOT_RESOLVABLE,
             self::DOMAIN_TRADE_FAILED,
+            self::DOMAIN_TRANSFER_AUTH_CODE_MISSING,
             self::DOMAIN_TRANSFER_AUTH_CODE_REQUIRED,
+            self::DOMAIN_TRANSFER_DOMAIN_IS_FREE,
+            self::DOMAIN_TRANSFER_FAILED,
             self::DOMAIN_TRANSFER_NOT_OFFERED,
+            self::DOMAIN_UNAVAILABLE,
             self::DOMAIN_UNKNOWN_ACTION_TYPE,
             self::DOMAIN_UPDATE_FAILED,
+            self::DOMAIN_WITHDRAWAL_REFUND_FAILED,
             self::DOMAINROBOT_LOGIN_FAILED,
             self::DOMAINROBOT_LOGIN_NO_TOKEN,
             self::DOMAINROBOT_LOGIN_NOT_CONFIGURED,
@@ -3145,6 +3450,7 @@ final class ErrorCodes
             self::DOMAINROBOT_PRICING_NO_DATA,
             self::DOWNGRADE_APPLIED,
             self::DOWNGRADE_APPLY_ERROR,
+            self::DOWNGRADE_DISABLED,
             self::DOWNGRADE_FOR_KEY_IS_NOT_ALLOWED_FOR_THIS_PRODUCT,
             self::DOWNGRADE_FOR_KEY_IS_NOT_ALLOWED_FOR_THIS_PRODUCT2,
             self::DOWNGRADE_MISSING_PARAMS,
@@ -3439,6 +3745,12 @@ final class ErrorCodes
             self::HOST_LINK_NOT_FOUND,
             self::HOST_REQUIRED,
             self::HOSTER_CHECK_PACKAGE_TYPE_UNRESOLVED,
+            self::IBAN_CHECKSUM,
+            self::IBAN_CONFIRMATION_MISMATCH,
+            self::IBAN_COUNTRY_MISMATCH,
+            self::IBAN_COUNTRY_NOT_ENABLED,
+            self::IBAN_LENGTH,
+            self::IBAN_REQUIRED,
             self::ID_AND_A_VALID_DECISION_ARE_REQUIRED,
             self::ID_REQUIRED,
             self::IDEMPOTENCY_KEY_REQUIRED,
@@ -3712,6 +4024,7 @@ final class ErrorCodes
             self::IP_DNS_RECORD_NOT_FOUND,
             self::IP_FLOW_METRICS_INVALID_IPV4,
             self::IP_FLOW_METRICS_INVALID_OCTET,
+            self::IP_NOT_ASSIGNED_TO_SERVICE,
             self::IP_VERSION_OR_RESERVATION_ID_IS_REQUIRED,
             self::IPAM_INVALID_IPV4_BASE_ADDRESS,
             self::IPAM_INVALID_IPV4_CIDR,
@@ -3775,6 +4088,7 @@ final class ErrorCodes
             self::LOA_DOCUMENT_IS_REQUIRED,
             self::LOCAL_PART_DOMAIN_NAME_AND_PASSWORD_ARE_REQUIRED,
             self::LOCATION_ID_IS_REQUIRED_TO_IMPORT_NODES,
+            self::LOCATION_UNAVAILABLE,
             self::LOCKOUT_DURATION_MUST_BE_BETWEEN1_AND1440_MINUTES,
             self::LOCKOUT_THRESHOLD_MUST_BE_BETWEEN1_AND100,
             self::LOGGED_IN_SUCCESSFULLY,
@@ -3812,6 +4126,20 @@ final class ErrorCodes
             self::MAXIMUM_OF_MAX_CONFIGS_AUTO_TOP_UP_CONFIGS_ALLOWED,
             self::MAXIMUM_OF_MAX_PASSKEYS_PER_USER_PASSKEYS_REACHED,
             self::MESSAGE_IS_REQUIRED,
+            self::MIGRATION_CONFIG_INCOMPLETE,
+            self::MIGRATION_DOCUMENT_EMPTY,
+            self::MIGRATION_DOCUMENT_INVALID,
+            self::MIGRATION_DRIVER_MISSING,
+            self::MIGRATION_FETCH_FAILED,
+            self::MIGRATION_MAPPING_INVALID,
+            self::MIGRATION_NOT_READY,
+            self::MIGRATION_ROW_FAILED,
+            self::MIGRATION_RUN_ALREADY_RUNNING,
+            self::MIGRATION_SNAPSHOT_NOT_FOUND,
+            self::MIGRATION_SOURCE_MISMATCH,
+            self::MIGRATION_SOURCE_NOT_FOUND,
+            self::MIGRATION_SOURCE_UNREACHABLE,
+            self::MIGRATION_UNSUPPORTED_TRANSPORT,
             self::MINECRAFT_EULA_ACCEPT_FAILED,
             self::MINECRAFT_EULA_LOAD_FAILED,
             self::MINECRAFT_PLAYER_ACTION_FAILED,
@@ -4035,8 +4363,16 @@ final class ErrorCodes
             self::ONLY_THE_OWNER_OF_THE_EXISTING_A_AAAA_RECORD_FOR_THIS_SUBDOMAIN_CAN_CREATE_THE_O2,
             self::ONLY_THE_SERVICE_OWNER_OR_AN_ADMIN_MAY_SUSPEND_RESUME,
             self::ONLY_THE_SERVICE_OWNER_OR_AN_ADMIN_MAY_SUSPEND_RESUME2,
+            self::OPERATION_CONFLICT,
             self::ORDER_CANNOT_BE_CHANGED,
+            self::ORDER_DECISION_ALREADY_OPEN,
+            self::ORDER_DECISION_CLOSED,
+            self::ORDER_DECISION_ITEMS_REQUIRED,
             self::ORDER_FAILED,
+            self::ORDER_NOT_FOUND,
+            self::ORDER_NOT_PAID,
+            self::ORDER_NUMBER_FORMAT_INVALID,
+            self::ORDER_REFUND_FAILED,
             self::OTPAUTH_INVALID_STRING,
             self::OTPAUTH_UNKNOWN_TYPE,
             self::OWNER_TYPE_MUST_BE_SELF_OR_EXTERNAL,
@@ -4182,6 +4518,7 @@ final class ErrorCodes
             self::PROVIDE_A_DOMAIN_OR_CHOOSE_A_CONNECTED_ZONE,
             self::PROVIDE_A_DOMAIN_OR_CHOOSE_A_CONNECTED_ZONE2,
             self::PROVIDER_ADAPTER_NOT_FOUND,
+            self::PROVIDER_GLOBAL_RELEASE_NOT_SUPPORTED,
             self::PROVIDER_ID_AND_CLUSTER_ID_ARE_REQUIRED,
             self::PROVIDER_ID_IS_REQUIRED,
             self::PROVIDER_ID_OR_REFERENCE_SERVICE_ID_REQUIRED,
@@ -4251,6 +4588,13 @@ final class ErrorCodes
             self::PUBLIC_KEY_IS_TOO_LONG,
             self::PURCHASES_ARE_BLOCKED_DUE_TO_ADOPTION_DEADLINE_ENFORCEMENT,
             self::PUSH_INVALID_SUBSCRIPTION_ENDPOINT,
+            self::QONTO_CREDITOR_MISSING,
+            self::QONTO_NOT_CONFIGURED,
+            self::QONTO_REQUEST_FAILED,
+            self::QONTO_SCA_REQUIRED,
+            self::QONTO_TRANSFERS_DISABLED,
+            self::QONTO_TWO_FACTOR_REQUIRED,
+            self::QONTO_UNAVAILABLE,
             self::QUANTITY_MUST_BE_GREATER_THAN_ZERO,
             self::QUARTER_AND_YEAR_ARE_REQUIRED,
             self::QUARTER_AND_YEAR_ARE_REQUIRED2,
@@ -4267,6 +4611,7 @@ final class ErrorCodes
             self::RATE_LIMIT_ONLY_ONE_GENERATED_KEY_EVERY2_MINUTES,
             self::RATE_LIMITED,
             self::RATING_MUST_BE_BETWEEN_RATING_MIN_AND_RATING_MAX,
+            self::RDNS_UNAVAILABLE,
             self::REACTIVATE_THIS_AUTO_TOP_UP_BY_CREATING_A_NEW_ONE,
             self::REASON_REQUIRED10500_CHARACTERS,
             self::REASON_REQUIRED10500_CHARACTERS2,
@@ -4275,7 +4620,11 @@ final class ErrorCodes
             self::RECORD_TYPE_IS_NOT_ALLOWED_FOR_CUSTOMER_MANAGEMENT,
             self::RECURRING_VOUCHERS_ARE_ONLY_AVAILABLE_FOR_PERSONAL_BALANCE,
             self::RECURRING_VOUCHERS_ARE_ONLY_AVAILABLE_FOR_PERSONAL_BALANCE2,
+            self::REFERENCE_FORMAT_MISSING_CUSTOMER_NUMBER,
             self::REFERENCE_SERVER_NOT_FOUND,
+            self::REFUND_CHOICE_INVALID,
+            self::REFUND_REQUEST_ALREADY_RESOLVED,
+            self::REFUND_REQUEST_NOT_FOUND,
             self::REGISTRAR_NO_CONTACT_API,
             self::REGISTRAR_NO_EXPIRY_DATE,
             self::REGISTRATION_DISABLED_BUSINESS,
@@ -4313,6 +4662,9 @@ final class ErrorCodes
             self::REQUESTED_UPGRADE_CONFIGURATION_IS_CURRENTLY_UNAVAILABLE,
             self::REQUIRED_COMPONENTS_OF_THE_SPECIAL_OFFER_ARE_MISSING_FROM_THE_CART,
             self::REQUIRED_COMPONENTS_OF_THE_SPECIAL_OFFER_ARE_MISSING_FROM_THE_CART2,
+            self::RESELLER_AUTH_FAILED,
+            self::RESELLER_THROTTLED,
+            self::RESELLER_UPSTREAM_FAILED,
             self::RESERVATION_ID_IS_REQUIRED,
             self::RESERVATION_ID_IS_REQUIRED2,
             self::RESERVATION_ID_QUERY_PARAM_IS_REQUIRED,
@@ -4345,9 +4697,23 @@ final class ErrorCodes
             self::SELECTED_PROVIDER_UNAVAILABLE,
             self::SELFIE_FRONT_AND_BACK_ARE_REQUIRED,
             self::SELFIE_FRONT_AND_BACK_ARE_REQUIRED2,
+            self::SEPA_ADDRESS_REQUIRED,
+            self::SEPA_CREDIT_CHECK_REQUIRED,
+            self::SEPA_DEBTOR_NAME_REQUIRED,
             self::SEPA_DETAILS_NOT_CONFIGURED,
+            self::SEPA_IDENT_REQUIRED,
             self::SEPA_IS_ONLY_AVAILABLE_FOR_BALANCE_TOP_UP_NOT_FOR_INVOICE_PAYMENT,
+            self::SEPA_MANDATE_NOT_FOUND,
+            self::SEPA_MANDATE_ORIGINAL_INVALID,
+            self::SEPA_MANDATE_ORIGINAL_UNAVAILABLE,
+            self::SEPA_MANDATE_REQUIRED,
+            self::SEPA_MIN_AGE_REQUIRED,
+            self::SEPA_SIGNATURE_REQUIRED,
+            self::SEPA_TERMS_REQUIRED,
             self::SEPA_TOP_UP_IS_NOT_AVAILABLE,
+            self::SEPA_VOP_CORRECTION_REQUIRED,
+            self::SEPA_VOP_NOT_POSSIBLE,
+            self::SEPA_VOP_REJECTED,
             self::SERVER_CONFIGURATION_INCOMPLETE,
             self::SERVER_CONFIGURATION_INVALID,
             self::SERVER_ID_REQUIRED_FOR_ATTACH,
@@ -4596,6 +4962,10 @@ final class ErrorCodes
             self::TEMPLATES_MUST_BE_AN_ARRAY,
             self::TENANT_NAME_REQUIRED,
             self::TENANT_NOT_FOUND,
+            self::TENANT_PURGE_ALREADY_SCHEDULED,
+            self::TENANT_PURGE_CONFIRMATION_MISMATCH,
+            self::TENANT_PURGE_NOT_SCHEDULED,
+            self::TENANT_PURGE_WINDOW_EXPIRED,
             self::TENANT_REQUIRED,
             self::TENANT_STILL_HAS_SUBSCRIPTIONS,
             self::TENANT_STILL_HAS_USERS,
@@ -4649,6 +5019,10 @@ final class ErrorCodes
             self::TICKET_IS_CLOSED_RE_OPEN_THE_TICKET_TO_ADD_A_REPLY,
             self::TICKET_NOT_FOUND,
             self::TICKET_NOT_FOUND_OR_NOT_OWNED_BY_YOU,
+            self::TICKET_SECURE_ATTACHMENT_CONSUMED,
+            self::TICKET_SECURE_ATTACHMENT_INVALID,
+            self::TICKET_SECURE_ATTACHMENT_NOT_FOUND,
+            self::TICKET_SECURE_ATTACHMENT_TOO_LARGE,
             self::TO_R_SWITCH_NOT_FOUND,
             self::TOKEN_AND_PASSWORD_ARE_REQUIRED,
             self::TOKEN_IS_REQUIRED,
@@ -4678,11 +5052,18 @@ final class ErrorCodes
             self::TOTP_AUTHENTICATOR_IS_NOT_SET_UP,
             self::TRAFFIC_CANNOT_BE_BELOW_PRODUCT_BASE_BASE_TRAFFIC_TB_TB,
             self::TRAFFIC_DATA_NOT_AVAILABLE_FOR_THIS_PROVIDER,
+            self::TRANSFER_ACCEPTANCE_REQUIRED,
+            self::TRANSFER_ALREADY_ACCEPTED,
             self::TRANSFER_ALREADY_PENDING,
             self::TRANSFER_DEADLINE_PASSED,
             self::TRANSFER_DEADLINE_TOO_LONG,
             self::TRANSFER_DECISION_NOT_FOUND,
+            self::TRANSFER_LEGAL_CONSENT_REQUIRED,
             self::TRANSFER_NO_LONGER_PENDING,
+            self::TRANSFER_NO_RECIPIENTS,
+            self::TRANSFER_NOT_PENDING,
+            self::TRANSFER_OFFER_INVALID,
+            self::TRANSFER_START_IN_PAST,
             self::TRANSFER_TENANT_MISMATCH,
             self::TRANSFER_TENANTS_MUST_DIFFER,
             self::TRANSFER_TENANTS_REQUIRED,
@@ -4764,9 +5145,11 @@ final class ErrorCodes
             self::VALID_PAY_PAL_EMAIL_IS_REQUIRED,
             self::VALID_START_DATE_AND_END_DATE_ARE_REQUIRED_FOR_MAINTENANCE,
             self::VALID_STATUS_REQUIRED_NEW_READ_ARCHIVED,
+            self::VALIDATION_DESCRIPTION_TOO_LONG,
             self::VALIDATION_FAILED,
             self::VALIDATION_FAILED_FOR_EGG_VARIABLES,
             self::VALIDATION_FAILED_FOR_PROVIDER_EGG_VARIABLES,
+            self::VALIDATION_NAME_TOO_LONG,
             self::VALUE_MUST_BE_A_POSITIVE_NUMBER,
             self::VERIFICATION_CODE_AND_PASSWORD_ARE_REQUIRED,
             self::VERIFICATION_CODE_IS_REQUIRED,
@@ -4798,10 +5181,13 @@ final class ErrorCodes
             self::VOUCHER_WITHDRAWAL_REFUND_FAILED,
             self::VOUCHERS_COULD_NOT_BE_LOADED,
             self::VOUCHERS_COULD_NOT_BE_LOADED2,
+            self::WALLET_WATCH_ACTIVE,
+            self::WALLET_WATCH_NOT_ENABLED,
             self::WEB_PUSH_IS_ONLY_AVAILABLE_WITH_ELIZON,
             self::WEB_PUSH_IS_ONLY_AVAILABLE_WITH_ELIZON2,
             self::WEBAUTHN_AUTHENTICATION_FAILED,
             self::WEBAUTHN_REGISTRATION_FAILED,
+            self::WEBHOOK_SECRET_NOT_CONFIGURED,
             self::WEEKDAYS_MODE_REQUIRES_AT_LEAST_ONE_WEEKDAY,
             self::WHOIS_PRIVACY_NOT_EDITABLE_IN_STATUS,
             self::WHOIS_QUERY_FAILED,
@@ -4810,6 +5196,7 @@ final class ErrorCodes
             self::WITHDRAW_ONLY_DOMAIN_ORDERS,
             self::WITHDRAWAL_ALREADY_CANCELED,
             self::WITHDRAWAL_CONTRACT_NOT_ALLOWED,
+            self::WITHDRAWAL_DECLARATION_REQUIRED,
             self::WITHDRAWAL_DISABLED,
             self::WITHDRAWAL_EXPIRED,
             self::WITHDRAWAL_SUBSCRIPTION_NOT_FOUND,
@@ -4829,6 +5216,7 @@ final class ErrorCodes
             self::YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_PLEASE_CONTACT_SUPPORT,
             self::YOUR_EMAIL_IS_NOT_AUTHORIZED_FOR_THIS_OFFER,
             self::ZONE_HANDLE_NOT_SUPPORTED,
+            self::APPEARANCE_MANAGED_BY_THEME,
         ];
     }
 }
