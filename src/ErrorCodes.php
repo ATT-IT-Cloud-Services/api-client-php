@@ -2610,6 +2610,11 @@ final class ErrorCodes
     public const YOUR_EMAIL_IS_NOT_AUTHORIZED_FOR_THIS_OFFER = 'yourEmailIsNotAuthorizedForThisOffer';
     public const ZONE_HANDLE_NOT_SUPPORTED = 'zoneHandleNotSupported';
     public const APPEARANCE_MANAGED_BY_THEME = 'appearanceManagedByTheme';
+    public const QONTO_UNAUTHORIZED = 'qontoUnauthorized';
+    public const QONTO_OAUTH_NOT_CONFIGURED = 'qontoOauthNotConfigured';
+    public const QONTO_OAUTH_REQUIRED = 'qontoOauthRequired';
+    public const QONTO_OAUTH_FAILED = 'qontoOauthFailed';
+    public const QONTO_OAUTH_STATE_INVALID = 'qontoOauthStateInvalid';
 
     /** @return list<string> */
     public static function all(): array
@@ -5217,6 +5222,11 @@ final class ErrorCodes
             self::YOUR_EMAIL_IS_NOT_AUTHORIZED_FOR_THIS_OFFER,
             self::ZONE_HANDLE_NOT_SUPPORTED,
             self::APPEARANCE_MANAGED_BY_THEME,
+            self::QONTO_UNAUTHORIZED,
+            self::QONTO_OAUTH_NOT_CONFIGURED,
+            self::QONTO_OAUTH_REQUIRED,
+            self::QONTO_OAUTH_FAILED,
+            self::QONTO_OAUTH_STATE_INVALID,
         ];
     }
 }
