@@ -454,6 +454,37 @@ final class Pods extends ResourceClient
     }
 
     /**
+     * @generated DELETE /pods/[id]/web-addresses
+     * @param array<string, scalar|null>|null $query
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function delete_web_addresses(string $id, ?array $query = null, ?array $body = null): array
+    {
+        return parent::requestDelete('/pods/' . self::encode($id) . '/web-addresses', $query, $body);
+    }
+
+    /**
+     * @generated GET /pods/[id]/web-addresses
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function web_addresses(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/pods/' . self::encode($id) . '/web-addresses', $query);
+    }
+
+    /**
+     * @generated POST /pods/[id]/web-addresses
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_web_addresses(string $id, ?array $body = null): array
+    {
+        return parent::requestPost('/pods/' . self::encode($id) . '/web-addresses', $body);
+    }
+
+    /**
      * @generated GET /pods/access
      * @param array<string, scalar|null>|null $query
      * @return array<string, mixed>
