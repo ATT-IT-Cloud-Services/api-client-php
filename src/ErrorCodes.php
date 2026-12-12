@@ -59,6 +59,7 @@ final class ErrorCodes
     public const ADMIN_CANCELLATION_IS_ALREADY_SCHEDULED2 = 'adminCancellationIsAlreadyScheduled2';
     public const ADMIN_GRANT_NO_PAYMENT_REQUIRED = 'adminGrantNoPaymentRequired';
     public const ADMIN_INVOICES_EXCLUDED = 'adminInvoicesExcluded';
+    public const ADMIN_ORDERS_HAVE_NO_ACCOUNTING_DOCUMENT = 'adminOrdersHaveNoAccountingDocument';
     public const ADMIN_ORDERS_HAVE_NO_LEXWARE_INVOICE = 'adminOrdersHaveNoLexwareInvoice';
     public const ADMIN_ORDERS_HAVE_NO_LEXWARE_INVOICE2 = 'adminOrdersHaveNoLexwareInvoice2';
     public const ADMIN_SCHEDULED_PERCENT_DISCOUNT_ADDITIONAL_MONTHS_AFTER_FIRST_DISCOUNTE = 'adminScheduledPercentDiscountAdditionalMonthsAfterFirstDiscounte';
@@ -920,6 +921,7 @@ final class ErrorCodes
     public const EVENT_ITEM_MUST_BE_BETWEEN1_AND_TOTAL = 'eventItemMustBeBetween1AndTotal';
     public const EVENT_NOT_FOUND = 'eventNotFound';
     public const EVENT_NOT_FOUND2 = 'eventNotFound2';
+    public const EXISTING_PROVIDER_DOCUMENT_CANNOT_BE_REPLACED_AUTOMATICALLY = 'existingProviderDocumentCannotBeReplacedAutomatically';
     public const EXISTING_RESERVATIONS_IP_S_ALREADY_RESERVED = 'existingReservationsIpSAlreadyReserved';
     public const EXPIRED = 'expired';
     public const EXPIRY_DATE_MUST_BE_IN_THE_FUTURE = 'expiryDateMustBeInTheFuture';
@@ -1398,6 +1400,7 @@ final class ErrorCodes
     public const INVOICE_SETTLEMENT_FAILED = 'invoiceSettlementFailed';
     public const INVOICE_WAS_NOT_PAID = 'invoiceWasNotPaid';
     public const INVOICE_WAS_VOIDED_AND_CANNOT_BE_PAID = 'invoiceWasVoidedAndCannotBePaid';
+    public const INVOICING_API_NOT_ENABLED = 'invoicingApiNotEnabled';
     public const INVOICING_PROVIDER_OPERATION_UNSUPPORTED = 'invoicingProviderOperationUnsupported';
     public const IP_ADDRESS_REQUIRED = 'ipAddressRequired';
     public const IP_ALLOCATION_FAILED = 'ipAllocationFailed';
@@ -1622,6 +1625,7 @@ final class ErrorCodes
     public const NEW_LEXWARE_INVOICE_COULD_NOT_BE_CREATED_SEE_ACTIVITY_LOG_LEXWARE_LOGS_THE2 = 'newLexwareInvoiceCouldNotBeCreatedSeeActivityLogLexwareLogsThe2';
     public const NEW_PASSWORD_MUST_BE_AT_LEAST8_CHARACTERS_LONG = 'newPasswordMustBeAtLeast8CharactersLong';
     public const NEW_PASSWORD_MUST_BE_DIFFERENT_FROM_CURRENT_PASSWORD = 'newPasswordMustBeDifferentFromCurrentPassword';
+    public const NEW_PROVIDER_DOCUMENT_COULD_NOT_BE_CREATED = 'newProviderDocumentCouldNotBeCreated';
     public const NEW_RESERVATION_COULD_NOT_BE_RESOLVED = 'newReservationCouldNotBeResolved';
     public const NEW_RESERVATION_COULD_NOT_BE_RESOLVED2 = 'newReservationCouldNotBeResolved2';
     public const NEW_SIZE_GB_MUST_BE_A_POSITIVE_NUMBER = 'newSizeGbMustBeAPositiveNumber';
@@ -2671,6 +2675,7 @@ final class ErrorCodes
             self::ADMIN_CANCELLATION_IS_ALREADY_SCHEDULED2,
             self::ADMIN_GRANT_NO_PAYMENT_REQUIRED,
             self::ADMIN_INVOICES_EXCLUDED,
+            self::ADMIN_ORDERS_HAVE_NO_ACCOUNTING_DOCUMENT,
             self::ADMIN_ORDERS_HAVE_NO_LEXWARE_INVOICE,
             self::ADMIN_ORDERS_HAVE_NO_LEXWARE_INVOICE2,
             self::ADMIN_SCHEDULED_PERCENT_DISCOUNT_ADDITIONAL_MONTHS_AFTER_FIRST_DISCOUNTE,
@@ -3532,6 +3537,7 @@ final class ErrorCodes
             self::EVENT_ITEM_MUST_BE_BETWEEN1_AND_TOTAL,
             self::EVENT_NOT_FOUND,
             self::EVENT_NOT_FOUND2,
+            self::EXISTING_PROVIDER_DOCUMENT_CANNOT_BE_REPLACED_AUTOMATICALLY,
             self::EXISTING_RESERVATIONS_IP_S_ALREADY_RESERVED,
             self::EXPIRED,
             self::EXPIRY_DATE_MUST_BE_IN_THE_FUTURE,
@@ -4010,6 +4016,7 @@ final class ErrorCodes
             self::INVOICE_SETTLEMENT_FAILED,
             self::INVOICE_WAS_NOT_PAID,
             self::INVOICE_WAS_VOIDED_AND_CANNOT_BE_PAID,
+            self::INVOICING_API_NOT_ENABLED,
             self::INVOICING_PROVIDER_OPERATION_UNSUPPORTED,
             self::IP_ADDRESS_REQUIRED,
             self::IP_ALLOCATION_FAILED,
@@ -4234,6 +4241,7 @@ final class ErrorCodes
             self::NEW_LEXWARE_INVOICE_COULD_NOT_BE_CREATED_SEE_ACTIVITY_LOG_LEXWARE_LOGS_THE2,
             self::NEW_PASSWORD_MUST_BE_AT_LEAST8_CHARACTERS_LONG,
             self::NEW_PASSWORD_MUST_BE_DIFFERENT_FROM_CURRENT_PASSWORD,
+            self::NEW_PROVIDER_DOCUMENT_COULD_NOT_BE_CREATED,
             self::NEW_RESERVATION_COULD_NOT_BE_RESOLVED,
             self::NEW_RESERVATION_COULD_NOT_BE_RESOLVED2,
             self::NEW_SIZE_GB_MUST_BE_A_POSITIVE_NUMBER,
