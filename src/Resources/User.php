@@ -697,5 +697,15 @@ final class User extends ResourceClient
     {
         return parent::requestGet('/user/support-phone', $query);
     }
+
+    /**
+     * @generated POST /user/vat-number/recheck
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function vat_number_recheck(?array $body = null): array
+    {
+        return parent::requestPost('/user/vat-number/recheck', $body);
+    }
     // </generated-openapi>
 }

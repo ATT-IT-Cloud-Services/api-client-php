@@ -18,6 +18,16 @@ final class PublicApi extends ResourceClient
     }
 
     /**
+     * @generated GET /public/address-suggest
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function address_suggest(?array $query = null): array
+    {
+        return parent::requestGet('/public/address-suggest', $query);
+    }
+
+    /**
      * @generated GET /public/appearance
      * @param array<string, scalar|null>|null $query
      * @return array<string, mixed>
