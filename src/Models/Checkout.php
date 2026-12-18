@@ -534,9 +534,65 @@ readonly class CartCalculateItem extends Model
     }
 }
 
+readonly class CheckoutAdditionalFee extends Model
+{
+    public function __construct(
+        public string $ruleId,
+        public string $name,
+        public ?string $description = null,
+        public string $interval = 'month',
+        public string $periodKey = '',
+        public string $periodLabel = '',
+        public float $storageGb = 0.0,
+        public float $amountNet = 0.0,
+        public float $amountGross = 0.0,
+        public string $feeKey = '',
+        public ?string $serviceId = null,
+    ) {
+    }
+
+    /** @param array<string, mixed> $data */
+    public static function fromArray(array $data): static
+    {
+        return new self(
+            ruleId: self::string($data, 'ruleId'),
+            name: self::string($data, 'name'),
+            description: self::nullableString($data, 'description'),
+            interval: self::string($data, 'interval') ?: 'month',
+            periodKey: self::string($data, 'periodKey'),
+            periodLabel: self::string($data, 'periodLabel'),
+            storageGb: self::float($data, 'storageGb'),
+            amountNet: self::float($data, 'amountNet'),
+            amountGross: self::float($data, 'amountGross'),
+            feeKey: self::string($data, 'feeKey'),
+            serviceId: self::nullableString($data, 'serviceId'),
+        );
+    }
+
+    /** @return array<string, mixed> */
+    public function toArray(): array
+    {
+        $result = [
+            'ruleId' => $this->ruleId,
+            'name' => $this->name,
+            'interval' => $this->interval,
+            'periodKey' => $this->periodKey,
+            'periodLabel' => $this->periodLabel,
+            'storageGb' => $this->storageGb,
+            'amountNet' => $this->amountNet,
+            'amountGross' => $this->amountGross,
+            'feeKey' => $this->feeKey,
+        ];
+        if ($this->description !== null) $result['description'] = $this->description;
+        if ($this->serviceId !== null) $result['serviceId'] = $this->serviceId;
+        return $result;
+    }
+}
+
 readonly class CartCalculateResponse extends Model
 {
-    /** @param list<CartCalculateItem>|null $items */
+    /** @param list<CartCalculateItem>|null $items
+     *  @param list<CheckoutAdditionalFee>|null $additionalFees */
     public function __construct(
         public bool $success,
         public ?array $items = null,
@@ -547,6 +603,7 @@ readonly class CartCalculateResponse extends Model
         public ?string $taxName = null,
         public ?float $taxRatePercent = null,
         public ?bool $isVatFree = null,
+        public ?array $additionalFees = null,
     ) {
     }
 
@@ -562,6 +619,15 @@ readonly class CartCalculateResponse extends Model
                 }
             }
         }
+        $additionalFees = null;
+        if (isset($data['additionalFees']) && is_array($data['additionalFees'])) {
+            $additionalFees = [];
+            foreach ($data['additionalFees'] as $fee) {
+                if (is_array($fee)) {
+                    $additionalFees[] = CheckoutAdditionalFee::fromArray($fee);
+                }
+            }
+        }
 
         return new self(
             success: self::bool($data, 'success'),
@@ -573,6 +639,7 @@ readonly class CartCalculateResponse extends Model
             taxName: self::nullableString($data, 'taxName'),
             taxRatePercent: self::nullableFloat($data, 'taxRatePercent'),
             isVatFree: self::nullableBool($data, 'isVatFree'),
+            additionalFees: $additionalFees,
         );
     }
 
@@ -603,6 +670,9 @@ readonly class CartCalculateResponse extends Model
         }
         if ($this->isVatFree !== null) {
             $result['isVatFree'] = $this->isVatFree;
+        }
+        if ($this->additionalFees !== null) {
+            $result['additionalFees'] = array_map(static fn (CheckoutAdditionalFee $fee): array => $fee->toArray(), $this->additionalFees);
         }
 
         return $result;

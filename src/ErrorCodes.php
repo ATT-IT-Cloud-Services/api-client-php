@@ -1102,6 +1102,7 @@ final class ErrorCodes
     public const FILE_MANAGEMENT_NOT_AVAILABLE = 'fileManagementNotAvailable';
     public const FIREWALL_NOT_SUPPORTED_FOR_THIS_PROVIDER = 'firewallNotSupportedForThisProvider';
     public const FIREWALL_RULE_NOT_FOUND = 'firewallRuleNotFound';
+    public const FIREWALL_RULE_LOCKED = 'firewallRuleLocked';
     public const FIRST_NAME_AND_LAST_NAME_ARE_REQUIRED = 'firstNameAndLastNameAreRequired';
     public const FIRST_NAME_AND_LAST_NAME_ARE_REQUIRED_FIELDS = 'firstNameAndLastNameAreRequiredFields';
     public const FIRST_NAME_AND_LAST_NAME_ARE_REQUIRED_FIELDS2 = 'firstNameAndLastNameAreRequiredFields2';
@@ -3718,6 +3719,7 @@ final class ErrorCodes
             self::FILE_MANAGEMENT_NOT_AVAILABLE,
             self::FIREWALL_NOT_SUPPORTED_FOR_THIS_PROVIDER,
             self::FIREWALL_RULE_NOT_FOUND,
+            self::FIREWALL_RULE_LOCKED,
             self::FIRST_NAME_AND_LAST_NAME_ARE_REQUIRED,
             self::FIRST_NAME_AND_LAST_NAME_ARE_REQUIRED_FIELDS,
             self::FIRST_NAME_AND_LAST_NAME_ARE_REQUIRED_FIELDS2,
