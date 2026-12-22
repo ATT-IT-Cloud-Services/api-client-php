@@ -229,6 +229,7 @@ readonly class CheckoutBootstrap extends Model
         public ?BusinessBillingConfig $businessBillingConfig = null,
         public ?FamilyBillingConfig $familyBillingConfig = null,
         public ?SavedPaymentMethodsSummary $savedPaymentMethods = null,
+        public ?array $creditCheck = null,
     ) {
     }
 
@@ -264,6 +265,9 @@ readonly class CheckoutBootstrap extends Model
             savedPaymentMethods: isset($data['savedPaymentMethods']) && is_array($data['savedPaymentMethods'])
                 ? SavedPaymentMethodsSummary::fromArray($data['savedPaymentMethods'])
                 : null,
+            creditCheck: isset($data['creditCheck']) && is_array($data['creditCheck'])
+                ? $data['creditCheck']
+                : null,
         );
     }
 
@@ -286,6 +290,9 @@ readonly class CheckoutBootstrap extends Model
         }
         if ($this->savedPaymentMethods !== null) {
             $result['savedPaymentMethods'] = $this->savedPaymentMethods->toArray();
+        }
+        if ($this->creditCheck !== null) {
+            $result['creditCheck'] = $this->creditCheck;
         }
 
         return $result;
@@ -750,6 +757,7 @@ readonly class CheckoutSubmitPayload extends Model
         public ?CheckoutBillingAddressInput $billingAddress = null,
         public ?bool $newsletterOptIn = null,
         public ?string $lang = null,
+        public ?bool $creditCheckConsent = null,
     ) {
     }
 
@@ -776,6 +784,7 @@ readonly class CheckoutSubmitPayload extends Model
                 : null,
             newsletterOptIn: self::nullableBool($data, 'newsletterOptIn'),
             lang: self::nullableString($data, 'lang'),
+            creditCheckConsent: self::nullableBool($data, 'creditCheckConsent'),
         );
     }
 
@@ -809,6 +818,9 @@ readonly class CheckoutSubmitPayload extends Model
         }
         if ($this->lang !== null) {
             $result['lang'] = $this->lang;
+        }
+        if ($this->creditCheckConsent !== null) {
+            $result['creditCheckConsent'] = $this->creditCheckConsent;
         }
 
         return $result;
