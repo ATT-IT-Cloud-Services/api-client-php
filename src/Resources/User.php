@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Ignite\ApiClient\Resources;
 
+use Ignite\ApiClient\Models\ApiKeyInfoResponse;
 use Ignite\ApiClient\Models\ApiKeysListResponse;
 use Ignite\ApiClient\Models\AuditLogResponse;
 use Ignite\ApiClient\Models\CreateApiKeyRequest;
@@ -55,6 +56,11 @@ final class User extends ResourceClient
     public function revoke_api_key(string $id): SuccessResponse
     {
         return SuccessResponse::fromArray($this->requestDelete('/api-keys', ['id' => $id]));
+    }
+
+    public function api_key_info(): ApiKeyInfoResponse
+    {
+        return ApiKeyInfoResponse::fromArray($this->requestGet('/api-key-info'));
     }
 
     public function mcp_credentials(int $page, int $pageSize): McpCredentialsListResponse

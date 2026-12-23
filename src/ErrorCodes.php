@@ -54,6 +54,12 @@ final class ErrorCodes
     public const ADDRESS_VALIDATION_FAILED = 'addressValidationFailed';
     public const ADMIN_ACCESS_REQUIRED = 'adminAccessRequired';
     public const ADMIN_ACCOUNTS_CANNOT_BE_SELF_DELETED = 'adminAccountsCannotBeSelfDeleted';
+    public const ADMIN_API_TOKEN_EXPIRY_INVALID = 'adminApiTokenExpiryInvalid';
+    public const ADMIN_API_TOKEN_INVALID_PERMISSIONS = 'adminApiTokenInvalidPermissions';
+    public const ADMIN_API_TOKEN_LIMIT_REACHED = 'adminApiTokenLimitReached';
+    public const ADMIN_API_TOKEN_NAME_REQUIRED = 'adminApiTokenNameRequired';
+    public const ADMIN_API_TOKEN_NAME_TOO_LONG = 'adminApiTokenNameTooLong';
+    public const ADMIN_API_TOKEN_NOT_FOUND = 'adminApiTokenNotFound';
     public const ADMIN_CANCELLATION_CANNOT_BE_REVOKED_VIA_PATCH_USE_REVOKE_CANCELLATION = 'adminCancellationCannotBeRevokedViaPatchUseRevokeCancellation';
     public const ADMIN_CANCELLATION_CANNOT_BE_REVOKED_VIA_PATCH_USE_REVOKE_CANCELLATION2 = 'adminCancellationCannotBeRevokedViaPatchUseRevokeCancellation2';
     public const ADMIN_CANCELLATION_IS_ALREADY_SCHEDULED = 'adminCancellationIsAlreadyScheduled';
@@ -66,6 +72,9 @@ final class ErrorCodes
     public const ADMIN_SCHEDULED_PERCENT_DISCOUNT_ADDITIONAL_MONTHS_AFTER_FIRST_DISCOUNTE = 'adminScheduledPercentDiscountAdditionalMonthsAfterFirstDiscounte';
     public const ADMIN_SCHEDULED_PERCENT_DISCOUNT_MUST_BE_AN_OBJECT_OR_NULL = 'adminScheduledPercentDiscountMustBeAnObjectOrNull';
     public const ADMIN_SCHEDULED_PERCENT_DISCOUNT_PERCENT_MUST_BE_BETWEEN0_AND100 = 'adminScheduledPercentDiscountPercentMustBeBetween0And100';
+    public const ADMIN_TOKEN_IP_NOT_ALLOWED = 'adminTokenIpNotAllowed';
+    public const ADMIN_TOKEN_MISSING_PERMISSION = 'adminTokenMissingPermission';
+    public const ADMIN_TOKEN_SCOPE_DENIED = 'adminTokenScopeDenied';
     public const ADMIN_TWO_FACTOR_REQUIRED = 'adminTwoFactorRequired';
     public const ADMIN_UPGRADE_EXCEEDS_CATEGORY_LIMIT = 'adminUpgradeExceedsCategoryLimit';
     public const ADMIN_UPGRADE_MIXED_DIRECTION_NOT_ALLOWED = 'adminUpgradeMixedDirectionNotAllowed';
@@ -130,12 +139,14 @@ final class ErrorCodes
     public const ANALYTICS_GEO_REFRESH_FAILED = 'analyticsGeoRefreshFailed';
     public const API_ERROR_UNKNOWN = 'apiErrorUnknown';
     public const API_KEY_ID_IS_REQUIRED = 'apiKeyIdIsRequired';
+    public const API_KEY_IP_NOT_ALLOWED = 'apiKeyIpNotAllowed';
     public const API_KEY_LIMIT_REACHED_FOR_YOUR_ACCOUNT = 'apiKeyLimitReachedForYourAccount';
     public const API_KEY_MISSING_PERMISSION = 'apiKeyMissingPermission';
     public const API_KEY_NOT_FOUND = 'apiKeyNotFound';
     public const API_KEY_NOT_FOUND2 = 'apiKeyNotFound2';
     public const API_KEY_REVOKED = 'apiKeyRevoked';
     public const API_KEY_REVOKED_SUCCESSFULLY = 'apiKeyRevokedSuccessfully';
+    public const API_KEY_SCOPE_DENIED = 'apiKeyScopeDenied';
     public const APP_KEY_INVALID_FORMAT = 'appKeyInvalidFormat';
     public const APP_KEY_REQUIRED = 'appKeyRequired';
     public const APPEARANCE_ASSET_KEY_INVALID = 'appearanceAssetKeyInvalid';
@@ -1273,6 +1284,8 @@ final class ErrorCodes
     public const INVALID_ACTION_VALID = 'invalidActionValid';
     public const INVALID_ACTION_VALID_ACTIONS_VALUE = 'invalidActionValidActionsValue';
     public const INVALID_ACTION_VALID_VALUE = 'invalidActionValidValue';
+    public const INVALID_ADMIN_API_TOKEN_IP_ALLOWLIST = 'invalidAdminApiTokenIpAllowlist';
+    public const INVALID_ADMIN_API_TOKEN_SCOPES = 'invalidAdminApiTokenScopes';
     public const INVALID_ADMIN_SCOPE = 'invalidAdminScope';
     public const INVALID_ADMIN_TENANT_GRANTS = 'invalidAdminTenantGrants';
     public const INVALID_AGE_CATEGORY = 'invalidAgeCategory';
@@ -1282,6 +1295,7 @@ final class ErrorCodes
     public const INVALID_AMOUNT3 = 'invalidAmount3';
     public const INVALID_API_KEY = 'invalidApiKey';
     public const INVALID_API_KEY_FORMAT = 'invalidApiKeyFormat';
+    public const INVALID_API_KEY_SCOPES = 'invalidApiKeyScopes';
     public const INVALID_APPROX_DELIVERY_MONTH = 'invalidApproxDeliveryMonth';
     public const INVALID_AUDIENCE = 'invalidAudience';
     public const INVALID_BILLING_CYCLE = 'invalidBillingCycle';
@@ -1332,6 +1346,7 @@ final class ErrorCodes
     public const INVALID_HOSTNAME_FORMAT = 'invalidHostnameFormat';
     public const INVALID_HREF_SCHEME_ONLY_HTTP_S_AND_RELATIVE_URLS_ARE_ALLOWED = 'invalidHrefSchemeOnlyHttpSAndRelativeUrlsAreAllowed';
     public const INVALID_IDEMPOTENCY_KEY = 'invalidIdempotencyKey';
+    public const INVALID_IP_ALLOWLIST = 'invalidIpAllowlist';
     public const INVALID_IP_VERIFICATION_CODE = 'invalidIpVerificationCode';
     public const INVALID_IPV4_ADDRESS = 'invalidIpv4Address';
     public const INVALID_IPV4_NEXT_HOP_ADDRESS = 'invalidIpv4NextHopAddress';
@@ -2726,6 +2741,12 @@ final class ErrorCodes
             self::ADDRESS_VALIDATION_FAILED,
             self::ADMIN_ACCESS_REQUIRED,
             self::ADMIN_ACCOUNTS_CANNOT_BE_SELF_DELETED,
+            self::ADMIN_API_TOKEN_EXPIRY_INVALID,
+            self::ADMIN_API_TOKEN_INVALID_PERMISSIONS,
+            self::ADMIN_API_TOKEN_LIMIT_REACHED,
+            self::ADMIN_API_TOKEN_NAME_REQUIRED,
+            self::ADMIN_API_TOKEN_NAME_TOO_LONG,
+            self::ADMIN_API_TOKEN_NOT_FOUND,
             self::ADMIN_CANCELLATION_CANNOT_BE_REVOKED_VIA_PATCH_USE_REVOKE_CANCELLATION,
             self::ADMIN_CANCELLATION_CANNOT_BE_REVOKED_VIA_PATCH_USE_REVOKE_CANCELLATION2,
             self::ADMIN_CANCELLATION_IS_ALREADY_SCHEDULED,
@@ -2738,6 +2759,9 @@ final class ErrorCodes
             self::ADMIN_SCHEDULED_PERCENT_DISCOUNT_ADDITIONAL_MONTHS_AFTER_FIRST_DISCOUNTE,
             self::ADMIN_SCHEDULED_PERCENT_DISCOUNT_MUST_BE_AN_OBJECT_OR_NULL,
             self::ADMIN_SCHEDULED_PERCENT_DISCOUNT_PERCENT_MUST_BE_BETWEEN0_AND100,
+            self::ADMIN_TOKEN_IP_NOT_ALLOWED,
+            self::ADMIN_TOKEN_MISSING_PERMISSION,
+            self::ADMIN_TOKEN_SCOPE_DENIED,
             self::ADMIN_TWO_FACTOR_REQUIRED,
             self::ADMIN_UPGRADE_EXCEEDS_CATEGORY_LIMIT,
             self::ADMIN_UPGRADE_MIXED_DIRECTION_NOT_ALLOWED,
@@ -2802,12 +2826,14 @@ final class ErrorCodes
             self::ANALYTICS_GEO_REFRESH_FAILED,
             self::API_ERROR_UNKNOWN,
             self::API_KEY_ID_IS_REQUIRED,
+            self::API_KEY_IP_NOT_ALLOWED,
             self::API_KEY_LIMIT_REACHED_FOR_YOUR_ACCOUNT,
             self::API_KEY_MISSING_PERMISSION,
             self::API_KEY_NOT_FOUND,
             self::API_KEY_NOT_FOUND2,
             self::API_KEY_REVOKED,
             self::API_KEY_REVOKED_SUCCESSFULLY,
+            self::API_KEY_SCOPE_DENIED,
             self::APP_KEY_INVALID_FORMAT,
             self::APP_KEY_REQUIRED,
             self::APPEARANCE_ASSET_KEY_INVALID,
@@ -3945,6 +3971,8 @@ final class ErrorCodes
             self::INVALID_ACTION_VALID,
             self::INVALID_ACTION_VALID_ACTIONS_VALUE,
             self::INVALID_ACTION_VALID_VALUE,
+            self::INVALID_ADMIN_API_TOKEN_IP_ALLOWLIST,
+            self::INVALID_ADMIN_API_TOKEN_SCOPES,
             self::INVALID_ADMIN_SCOPE,
             self::INVALID_ADMIN_TENANT_GRANTS,
             self::INVALID_AGE_CATEGORY,
@@ -3954,6 +3982,7 @@ final class ErrorCodes
             self::INVALID_AMOUNT3,
             self::INVALID_API_KEY,
             self::INVALID_API_KEY_FORMAT,
+            self::INVALID_API_KEY_SCOPES,
             self::INVALID_APPROX_DELIVERY_MONTH,
             self::INVALID_AUDIENCE,
             self::INVALID_BILLING_CYCLE,
@@ -4004,6 +4033,7 @@ final class ErrorCodes
             self::INVALID_HOSTNAME_FORMAT,
             self::INVALID_HREF_SCHEME_ONLY_HTTP_S_AND_RELATIVE_URLS_ARE_ALLOWED,
             self::INVALID_IDEMPOTENCY_KEY,
+            self::INVALID_IP_ALLOWLIST,
             self::INVALID_IP_VERIFICATION_CODE,
             self::INVALID_IPV4_ADDRESS,
             self::INVALID_IPV4_NEXT_HOP_ADDRESS,

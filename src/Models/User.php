@@ -46,6 +46,12 @@ readonly class ApiKey extends Model
         public string $prefix,
         public string $createdAt,
         public ?string $lastUsedAt = null,
+        /** @var list<string>|null */
+        public ?array $permissions = null,
+        /** @var list<string>|null */
+        public ?array $scopes = null,
+        /** @var list<string>|null */
+        public ?array $ipAllowlist = null,
         public array $extra = [],
     ) {
     }
@@ -53,13 +59,28 @@ readonly class ApiKey extends Model
     /** @param array<string, mixed> $data */
     public static function fromArray(array $data): static
     {
+        $permissions = null;
+        if (isset($data['permissions']) && is_array($data['permissions'])) {
+            $permissions = array_values(array_map('strval', $data['permissions']));
+        }
+        $scopes = null;
+        if (isset($data['scopes']) && is_array($data['scopes'])) {
+            $scopes = array_values(array_map('strval', $data['scopes']));
+        }
+        $ipAllowlist = null;
+        if (isset($data['ipAllowlist']) && is_array($data['ipAllowlist'])) {
+            $ipAllowlist = array_values(array_map('strval', $data['ipAllowlist']));
+        }
         return new self(
             id: self::string($data, 'id'),
             name: self::string($data, 'name'),
             prefix: self::string($data, 'prefix'),
             createdAt: self::string($data, 'createdAt'),
             lastUsedAt: self::nullableString($data, 'lastUsedAt'),
-            extra: self::extra($data, ['id', 'name', 'prefix', 'createdAt', 'lastUsedAt']),
+            permissions: $permissions,
+            scopes: $scopes,
+            ipAllowlist: $ipAllowlist,
+            extra: self::extra($data, ['id', 'name', 'prefix', 'createdAt', 'lastUsedAt', 'permissions', 'scopes', 'ipAllowlist']),
         );
     }
 
@@ -75,8 +96,99 @@ readonly class ApiKey extends Model
         if ($this->lastUsedAt !== null) {
             $result['lastUsedAt'] = $this->lastUsedAt;
         }
+        if ($this->permissions !== null) {
+            $result['permissions'] = $this->permissions;
+        }
+        if ($this->scopes !== null) {
+            $result['scopes'] = $this->scopes;
+        }
+        if ($this->ipAllowlist !== null) {
+            $result['ipAllowlist'] = $this->ipAllowlist;
+        }
 
         return array_merge($result, $this->extra);
+    }
+}
+
+readonly class ApiKeyInfoCredential extends Model
+{
+    /** @param list<string> $permissions @param list<string>|null $scopes */
+    public function __construct(
+        public string $kind,
+        public ?string $id,
+        public ?string $name,
+        public ?string $keyPrefix,
+        public array $permissions,
+        public ?array $scopes,
+        public bool $ipRestricted,
+        public ?string $expiresAt,
+    ) {
+    }
+
+    /** @param array<string, mixed> $data */
+    public static function fromArray(array $data): static
+    {
+        $permissions = [];
+        if (isset($data['permissions']) && is_array($data['permissions'])) {
+            $permissions = array_values(array_map('strval', $data['permissions']));
+        }
+        $scopes = null;
+        if (isset($data['scopes']) && is_array($data['scopes'])) {
+            $scopes = array_values(array_map('strval', $data['scopes']));
+        }
+        return new self(
+            kind: self::string($data, 'kind'),
+            id: self::nullableString($data, 'id'),
+            name: self::nullableString($data, 'name'),
+            keyPrefix: self::nullableString($data, 'keyPrefix'),
+            permissions: $permissions,
+            scopes: $scopes,
+            ipRestricted: self::bool($data, 'ipRestricted'),
+            expiresAt: self::nullableString($data, 'expiresAt'),
+        );
+    }
+
+    /** @return array<string, mixed> */
+    public function toArray(): array
+    {
+        $result = [
+            'kind' => $this->kind,
+            'id' => $this->id,
+            'name' => $this->name,
+            'keyPrefix' => $this->keyPrefix,
+            'permissions' => $this->permissions,
+            'scopes' => $this->scopes,
+            'ipRestricted' => $this->ipRestricted,
+            'expiresAt' => $this->expiresAt,
+        ];
+        return $result;
+    }
+}
+
+readonly class ApiKeyInfoResponse extends Model
+{
+    public function __construct(
+        public bool $success,
+        public ApiKeyInfoCredential $credential,
+    ) {
+    }
+
+    /** @param array<string, mixed> $data */
+    public static function fromArray(array $data): static
+    {
+        return new self(
+            success: self::bool($data, 'success'),
+            credential: ApiKeyInfoCredential::fromArray($data['credential']),
+        );
+    }
+
+    /** @return array<string, mixed> */
+    public function toArray(): array
+    {
+        return [
+            'success' => $this->success,
+            'credential' => $this->credential->toArray(),
+        ];
     }
 }
 
