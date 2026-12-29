@@ -1,6 +1,6 @@
 {
   "name": "ignite/api-client",
-  "version": "3.0.5",
+  "version": "3.1.0",
   "description": "Official ignite API client",
   "type": "library",
   "license": "proprietary",

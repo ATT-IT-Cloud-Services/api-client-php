@@ -1620,4 +1620,149 @@ final class Pods extends ResourceClient
     {
         return parent::requestPost('/pods/webhooks/' . self::encode($id) . '/rotate-secret', $body);
     }
+
+    // <generated-openapi>
+    /**
+     * @generated DELETE /pods/projects/[id]/ipam-networks
+     * @param array<string, scalar|null>|null $query
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function delete_projects_ipam_networks(string $id, ?array $query = null, ?array $body = null): array
+    {
+        return parent::requestDelete('/pods/projects/' . self::encode($id) . '/ipam-networks', $query, $body);
+    }
+
+    /**
+     * @generated GET /pods/projects/[id]/ipam-networks
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function projects_ipam_networks(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/pods/projects/' . self::encode($id) . '/ipam-networks', $query);
+    }
+
+    /**
+     * @generated POST /pods/projects/[id]/ipam-networks
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_projects_ipam_networks(string $id, ?array $body = null): array
+    {
+        return parent::requestPost('/pods/projects/' . self::encode($id) . '/ipam-networks', $body);
+    }
+
+    /**
+     * @generated DELETE /pods/projects/[id]/ipam-networks/addresses
+     * @param array<string, scalar|null>|null $query
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function delete_projects_ipam_networks_addresses(string $id, ?array $query = null, ?array $body = null): array
+    {
+        return parent::requestDelete('/pods/projects/' . self::encode($id) . '/ipam-networks/addresses', $query, $body);
+    }
+
+    /**
+     * @generated GET /pods/projects/[id]/ipam-networks/addresses
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function projects_ipam_networks_addresses(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/pods/projects/' . self::encode($id) . '/ipam-networks/addresses', $query);
+    }
+
+    /**
+     * @generated POST /pods/projects/[id]/ipam-networks/addresses
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_projects_ipam_networks_addresses(string $id, ?array $body = null): array
+    {
+        return parent::requestPost('/pods/projects/' . self::encode($id) . '/ipam-networks/addresses', $body);
+    }
+
+    /**
+     * @generated GET /pods/projects/[id]/managed-databases
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function projects_managed_databases(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/pods/projects/' . self::encode($id) . '/managed-databases', $query);
+    }
+
+    /**
+     * @generated POST /pods/projects/[id]/managed-databases
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_projects_managed_databases(string $id, ?array $body = null): array
+    {
+        return parent::requestPost('/pods/projects/' . self::encode($id) . '/managed-databases', $body);
+    }
+
+    /**
+     * @generated DELETE /pods/projects/[id]/managed-databases/[databaseId]
+     * @param array<string, scalar|null>|null $query
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function delete_projects_managed_databases(string $id, string $databaseId, ?array $query = null, ?array $body = null): array
+    {
+        return parent::requestDelete('/pods/projects/' . self::encode($id) . '/managed-databases/' . self::encode($databaseId), $query, $body);
+    }
+
+    /**
+     * @generated GET /pods/projects/[id]/managed-databases/[databaseId]
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function get_projects_managed_databases(string $id, string $databaseId, ?array $query = null): array
+    {
+        return parent::requestGet('/pods/projects/' . self::encode($id) . '/managed-databases/' . self::encode($databaseId), $query);
+    }
+
+    /**
+     * @generated PATCH /pods/projects/[id]/managed-databases/[databaseId]
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function update_projects_managed_databases(string $id, string $databaseId, ?array $body = null): array
+    {
+        return parent::requestPatch('/pods/projects/' . self::encode($id) . '/managed-databases/' . self::encode($databaseId), $body);
+    }
+
+    /**
+     * @generated POST /pods/projects/[id]/managed-databases/[databaseId]/bind
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function projects_managed_databases_bind(string $id, string $databaseId, ?array $body = null): array
+    {
+        return parent::requestPost('/pods/projects/' . self::encode($id) . '/managed-databases/' . self::encode($databaseId) . '/bind', $body);
+    }
+
+    /**
+     * @generated POST /pods/projects/[id]/managed-databases/[databaseId]/browse
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function projects_managed_databases_browse(string $id, string $databaseId, ?array $body = null): array
+    {
+        return parent::requestPost('/pods/projects/' . self::encode($id) . '/managed-databases/' . self::encode($databaseId) . '/browse', $body);
+    }
+
+    /**
+     * @generated GET /pods/projects/[id]/managed-databases/catalogue
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function projects_managed_databases_catalogue(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/pods/projects/' . self::encode($id) . '/managed-databases/catalogue', $query);
+    }
+    // </generated-openapi>
 }

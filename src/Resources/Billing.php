@@ -285,5 +285,177 @@ final class Billing extends ResourceClient
     {
         return parent::requestGet('/netpoints', $query);
     }
+
+    /**
+     * @generated GET /account/consents
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function consents(?array $query = null): array
+    {
+        return parent::requestGet('/account/consents', $query);
+    }
+
+    /**
+     * @generated GET /account/credit-notes
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function credit_notes(?array $query = null): array
+    {
+        return parent::requestGet('/account/credit-notes', $query);
+    }
+
+    /**
+     * @generated GET /account/reseller
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function reseller(?array $query = null): array
+    {
+        return parent::requestGet('/account/reseller', $query);
+    }
+
+    /**
+     * @generated POST /account/reseller
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function apply_as_reseller(?array $body = null): array
+    {
+        return parent::requestPost('/account/reseller', $body);
+    }
+
+    /**
+     * @generated PUT /account/reseller/assignments
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function assign_reseller_resource(?array $body = null): array
+    {
+        return parent::requestPut('/account/reseller/assignments', $body);
+    }
+
+    /**
+     * @generated GET /account/reseller/customers
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function reseller_customers(?array $query = null): array
+    {
+        return parent::requestGet('/account/reseller/customers', $query);
+    }
+
+    /**
+     * @generated POST /account/reseller/customers
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function create_reseller_customer(?array $body = null): array
+    {
+        return parent::requestPost('/account/reseller/customers', $body);
+    }
+
+    /**
+     * @generated DELETE /account/reseller/customers/[id]
+     * @param array<string, scalar|null>|null $query
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function remove_reseller_customer(string $id, ?array $query = null, ?array $body = null): array
+    {
+        return parent::requestDelete('/account/reseller/customers/' . self::encode($id), $query, $body);
+    }
+
+    /**
+     * @generated PATCH /account/reseller/customers/[id]
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function update_reseller_customer(string $id, ?array $body = null): array
+    {
+        return parent::requestPatch('/account/reseller/customers/' . self::encode($id), $body);
+    }
+
+    /**
+     * @generated GET /account/season-badges
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function season_badges(?array $query = null): array
+    {
+        return parent::requestGet('/account/season-badges', $query);
+    }
+
+    /**
+     * @generated GET /account/trials
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function trials(?array $query = null): array
+    {
+        return parent::requestGet('/account/trials', $query);
+    }
+
+    /**
+     * @generated POST /account/trials
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function request_trial(?array $body = null): array
+    {
+        return parent::requestPost('/account/trials', $body);
+    }
+
+    /**
+     * @generated DELETE /account/trials/[id]
+     * @param array<string, scalar|null>|null $query
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function cancel_trial(string $id, ?array $query = null, ?array $body = null): array
+    {
+        return parent::requestDelete('/account/trials/' . self::encode($id), $query, $body);
+    }
+
+    /**
+     * @generated GET /account/trials/[id]
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function trial(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/account/trials/' . self::encode($id), $query);
+    }
+
+    /**
+     * @generated POST /account/trials/[id]/extend
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function extend_trial(string $id, ?array $body = null): array
+    {
+        return parent::requestPost('/account/trials/' . self::encode($id) . '/extend', $body);
+    }
+
+    /**
+     * @generated POST /account/trials/[id]/keep
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function keep_trial(string $id, ?array $body = null): array
+    {
+        return parent::requestPost('/account/trials/' . self::encode($id) . '/keep', $body);
+    }
+
+    /**
+     * @generated GET /invoices/[id]/e-invoice
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function e_invoice(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/invoices/' . self::encode($id) . '/e-invoice', $query);
+    }
     // </generated-openapi>
 }

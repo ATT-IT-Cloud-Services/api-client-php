@@ -221,6 +221,8 @@ readonly class FloatingIpOrderRequest extends Model
         public int $ipVersion,
         public int $billingCycle,
         public string $paymentMethod,
+        /** @var list<string> terms, and for private customers withdrawal. */
+        public array $consents,
     ) {
     }
 
@@ -232,6 +234,7 @@ readonly class FloatingIpOrderRequest extends Model
             ipVersion: self::int($data, 'ipVersion'),
             billingCycle: self::int($data, 'billingCycle'),
             paymentMethod: self::string($data, 'paymentMethod'),
+            consents: isset($data['consents']) && is_array($data['consents']) ? array_values($data['consents']) : [],
         );
     }
 
@@ -243,6 +246,7 @@ readonly class FloatingIpOrderRequest extends Model
             'ipVersion' => $this->ipVersion,
             'billingCycle' => $this->billingCycle,
             'paymentMethod' => $this->paymentMethod,
+            'consents' => $this->consents,
         ];
     }
 }

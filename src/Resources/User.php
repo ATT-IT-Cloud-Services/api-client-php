@@ -703,5 +703,35 @@ final class User extends ResourceClient
     {
         return parent::requestGet('/user/support-phone', $query);
     }
+
+    /**
+     * @generated GET /user/invoice-recipient
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function invoice_recipient(?array $query = null): array
+    {
+        return parent::requestGet('/user/invoice-recipient', $query);
+    }
+
+    /**
+     * @generated PATCH /user/invoice-recipient
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function update_invoice_recipient(?array $body = null): array
+    {
+        return parent::requestPatch('/user/invoice-recipient', $body);
+    }
+
+    /**
+     * @generated POST /user/vat-number/recheck
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function vat_number_recheck(?array $body = null): array
+    {
+        return parent::requestPost('/user/vat-number/recheck', $body);
+    }
     // </generated-openapi>
 }

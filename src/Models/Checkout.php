@@ -749,6 +749,8 @@ readonly class CheckoutSubmitPayload extends Model
     public function __construct(
         public array $items,
         public CheckoutPaymentMethod $paymentMethod,
+        /** @var list<string> Required: terms and one of withdrawal, withdrawalPreorder, withdrawalMixed. */
+        public array $consents,
         public ?string $savedMandateId = null,
         public ?string $couponCode = null,
         public ?string $affiliateCode = null,
@@ -774,6 +776,7 @@ readonly class CheckoutSubmitPayload extends Model
         return new self(
             items: $items,
             paymentMethod: CheckoutPaymentMethod::from(self::string($data, 'paymentMethod')),
+            consents: isset($data['consents']) && is_array($data['consents']) ? array_values($data['consents']) : [],
             savedMandateId: self::nullableString($data, 'savedMandateId'),
             couponCode: self::nullableString($data, 'couponCode'),
             affiliateCode: self::nullableString($data, 'affiliateCode'),
@@ -794,6 +797,7 @@ readonly class CheckoutSubmitPayload extends Model
         $result = [
             'items' => $this->items,
             'paymentMethod' => $this->paymentMethod->value,
+            'consents' => $this->consents,
         ];
         if ($this->savedMandateId !== null) {
             $result['savedMandateId'] = $this->savedMandateId;

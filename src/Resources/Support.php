@@ -38,7 +38,7 @@ final class Support extends ResourceClient
     {
         return SuccessResponse::fromArray(
             $this->requestPost(
-                '/tickets/' . $ticketId . '/messages',
+                '/tickets/' . $ticketId,
                 (new ReplyTicketRequest($content))->toArray(),
             ),
         );
@@ -142,6 +142,16 @@ final class Support extends ResourceClient
     public function share_candidates(?array $query = null): array
     {
         return parent::requestGet('/tickets/share-candidates', $query);
+    }
+
+    /**
+     * @generated GET /tickets/[id]/attachments/[attachmentId]
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function attachments(string $id, string $attachmentId, ?array $query = null): array
+    {
+        return parent::requestGet('/tickets/' . self::encode($id) . '/attachments/' . self::encode($attachmentId), $query);
     }
     // </generated-openapi>
 }

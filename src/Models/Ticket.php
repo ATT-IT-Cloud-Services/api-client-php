@@ -6,7 +6,11 @@ namespace Ignite\ApiClient\Models;
 
 readonly class Ticket extends Model
 {
-    /** @param array<string, mixed> $extra */
+    /**
+     * @param array<string, mixed> $extra
+     * @param list<array{id: string, fromStatus: string, toStatus: string, createdAt: string, timezone: string, source: string, actor: array<string, mixed>|null}>|null $events
+     *        Status changes in chronological order; only in the detail response.
+     */
     public function __construct(
         public string $id,
         public string $subject,
@@ -15,6 +19,7 @@ readonly class Ticket extends Model
         public ?string $createdAt = null,
         public ?string $updatedAt = null,
         public array $extra = [],
+        public ?array $events = null,
     ) {
     }
 
@@ -28,7 +33,10 @@ readonly class Ticket extends Model
             priority: self::string($data, 'priority'),
             createdAt: self::nullableString($data, 'createdAt'),
             updatedAt: self::nullableString($data, 'updatedAt'),
-            extra: self::extra($data, ['id', 'subject', 'status', 'priority', 'createdAt', 'updatedAt']),
+            extra: self::extra($data, ['id', 'subject', 'status', 'priority', 'createdAt', 'updatedAt', 'events']),
+            events: isset($data['events']) && is_array($data['events'])
+                ? array_values(array_filter($data['events'], 'is_array'))
+                : null,
         );
     }
 
@@ -42,6 +50,7 @@ readonly class Ticket extends Model
             'priority' => $this->priority,
             'createdAt' => $this->createdAt,
             'updatedAt' => $this->updatedAt,
+            'events' => $this->events,
         ], static fn ($v) => $v !== null);
 
         return array_merge($result, $this->extra);
@@ -372,7 +381,12 @@ readonly class TotalBandwidthResponse extends Model
 
 readonly class MaintenanceNotificationsResponse extends Model
 {
-    /** @param list<array<string, mixed>>|null $notifications */
+    /**
+     * Planned work and incidents at the customer's services. `endDate` is null while the end
+     * of an incident is unknown.
+     *
+     * @param list<array{id: string, maintenanceId: string, serviceId: string, serviceName: string, kind: string, phase: string, impact: string, components: list<string>, title: string, description: string|null, startDate: string, endDate: string|null, updates: list<array<string, mixed>>}>|null $notifications
+     */
     public function __construct(
         public bool $success,
         public ?array $notifications = null,

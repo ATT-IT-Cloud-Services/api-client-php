@@ -171,5 +171,55 @@ final class Wallet extends ResourceClient
     {
         return parent::requestPost('/wallet/vouchers/purchase-with-mollie', $body);
     }
+
+    /**
+     * @generated GET /balance/spending
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function spending(?array $query = null): array
+    {
+        return parent::requestGet('/balance/spending', $query);
+    }
+
+    /**
+     * @generated GET /balance/statement
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function statement(?array $query = null): array
+    {
+        return parent::requestGet('/balance/statement', $query);
+    }
+
+    /**
+     * @generated GET /balance/topup-options
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function topup_options(?array $query = null): array
+    {
+        return parent::requestGet('/balance/topup-options', $query);
+    }
+
+    /**
+     * @generated GET /balance/transactions
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function transactions(?array $query = null): array
+    {
+        return parent::requestGet('/balance/transactions', $query);
+    }
+
+    /**
+     * @generated GET /balance/transactions/[id]/document
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function transactions_document(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/balance/transactions/' . self::encode($id) . '/document', $query);
+    }
     // </generated-openapi>
 }

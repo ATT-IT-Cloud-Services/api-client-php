@@ -319,4 +319,106 @@ final class PublicApi extends ResourceClient
     {
         return parent::requestGet('/public/tenant', $query);
     }
+
+    // <generated-openapi>
+    /**
+     * @generated GET /public/cancellation
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function get_cancellation(?array $query = null): array
+    {
+        return parent::requestGet('/public/cancellation', $query);
+    }
+
+    /**
+     * @generated POST /public/invoice-recipient/confirm
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function invoice_recipient_confirm(?array $body = null): array
+    {
+        return parent::requestPost('/public/invoice-recipient/confirm', $body);
+    }
+
+    /**
+     * @generated GET /public/knowledge-base
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function knowledge_base(?array $query = null): array
+    {
+        return parent::requestGet('/public/knowledge-base', $query);
+    }
+
+    /**
+     * @generated GET /public/looking-glass
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function looking_glass(?array $query = null): array
+    {
+        return parent::requestGet('/public/looking-glass', $query);
+    }
+
+    /**
+     * @generated POST /public/looking-glass
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function post_looking_glass(?array $body = null): array
+    {
+        return parent::requestPost('/public/looking-glass', $body);
+    }
+
+    /**
+     * @generated GET /public/offer-rounds
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function offer_rounds(?array $query = null): array
+    {
+        return parent::requestGet('/public/offer-rounds', $query);
+    }
+
+    /**
+     * @generated GET /public/platform-stats
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function platform_stats(?array $query = null): array
+    {
+        return parent::requestGet('/public/platform-stats', $query);
+    }
+
+    /**
+     * @generated GET /public/reseller-program
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function reseller_program(?array $query = null): array
+    {
+        return parent::requestGet('/public/reseller-program', $query);
+    }
+
+    /**
+     * @generated GET /public/status
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function status(?array $query = null): array
+    {
+        return parent::requestGet('/public/status', $query);
+    }
+
+    /**
+     * @generated GET /public/trial-products
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function trial_products(?array $query = null): array
+    {
+        return parent::requestGet('/public/trial-products', $query);
+    }
+    // </generated-openapi>
 }

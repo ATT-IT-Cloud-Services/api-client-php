@@ -1535,5 +1535,66 @@ final class Services extends ResourceClient
     {
         return parent::requestPost('/services/' . self::encode($id) . '/usage-export', $body);
     }
+
+    /**
+     * @generated GET /services/[id]/wireguard
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function wireguard(string $id, ?array $query = null): array
+    {
+        return parent::requestGet('/services/' . self::encode($id) . '/wireguard', $query);
+    }
+
+    /**
+     * @generated PATCH /services/[id]/wireguard
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function update_wireguard(string $id, ?array $body = null): array
+    {
+        return parent::requestPatch('/services/' . self::encode($id) . '/wireguard', $body);
+    }
+
+    /**
+     * @generated POST /services/[id]/wireguard/devices
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function add_wireguard_device(string $id, ?array $body = null): array
+    {
+        return parent::requestPost('/services/' . self::encode($id) . '/wireguard/devices', $body);
+    }
+
+    /**
+     * @generated DELETE /services/[id]/wireguard/devices/[deviceId]
+     * @param array<string, scalar|null>|null $query
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function delete_wireguard_device(string $id, string $deviceId, ?array $query = null, ?array $body = null): array
+    {
+        return parent::requestDelete('/services/' . self::encode($id) . '/wireguard/devices/' . self::encode($deviceId), $query, $body);
+    }
+
+    /**
+     * @generated PATCH /services/[id]/wireguard/devices/[deviceId]
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function update_wireguard_device(string $id, string $deviceId, ?array $body = null): array
+    {
+        return parent::requestPatch('/services/' . self::encode($id) . '/wireguard/devices/' . self::encode($deviceId), $body);
+    }
+
+    /**
+     * @generated GET /services/[id]/wireguard/devices/[deviceId]/config
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function wireguard_device_config(string $id, string $deviceId, ?array $query = null): array
+    {
+        return parent::requestGet('/services/' . self::encode($id) . '/wireguard/devices/' . self::encode($deviceId) . '/config', $query);
+    }
     // </generated-openapi>
 }

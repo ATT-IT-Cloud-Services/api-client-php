@@ -31,6 +31,7 @@ use Ignite\ApiClient\Resources\Coupons;
 use Ignite\ApiClient\Resources\Documents;
 use Ignite\ApiClient\Resources\Events;
 use Ignite\ApiClient\Resources\Ext;
+use Ignite\ApiClient\Resources\GameNodes;
 use Ignite\ApiClient\Resources\Health;
 use Ignite\ApiClient\Resources\Integrations;
 use Ignite\ApiClient\Resources\Mcp;
@@ -51,6 +52,9 @@ use Ignite\ApiClient\Resources\Team;
 use Ignite\ApiClient\Resources\ThemeAssets;
 use Ignite\ApiClient\Resources\Traffic;
 use Ignite\ApiClient\Resources\Webhooks;
+use Ignite\ApiClient\Resources\Websites;
+use Ignite\ApiClient\Resources\WellKnown;
+use Ignite\ApiClient\Resources\Wireguard;
 
 /**
  * Official ignite API client.
@@ -90,6 +94,7 @@ final class IgniteClient
     public readonly Documents $documents;
     public readonly Events $events;
     public readonly Ext $ext;
+    public readonly GameNodes $gameNodes;
     public readonly Health $health;
     public readonly Integrations $integrations;
     public readonly Mcp $mcp;
@@ -110,6 +115,9 @@ final class IgniteClient
     public readonly ThemeAssets $themeAssets;
     public readonly Traffic $traffic;
     public readonly Webhooks $webhooks;
+    public readonly Websites $websites;
+    public readonly WellKnown $wellKnown;
+    public readonly Wireguard $wireguard;
 
     public function __construct(IgniteClientConfig $config)
     {
@@ -141,6 +149,7 @@ final class IgniteClient
         $this->documents = new Documents($this->transport);
         $this->events = new Events($this->transport);
         $this->ext = new Ext($this->transport);
+        $this->gameNodes = new GameNodes($this->transport);
         $this->health = new Health($this->transport);
         $this->integrations = new Integrations($this->transport);
         $this->mcp = new Mcp($this->transport);
@@ -161,6 +170,9 @@ final class IgniteClient
         $this->themeAssets = new ThemeAssets($this->transport);
         $this->traffic = new Traffic($this->transport);
         $this->webhooks = new Webhooks($this->transport);
+        $this->websites = new Websites($this->transport);
+        $this->wellKnown = new WellKnown($this->transport);
+        $this->wireguard = new Wireguard($this->transport);
     }
 
     public function setToken(?string $token): void
