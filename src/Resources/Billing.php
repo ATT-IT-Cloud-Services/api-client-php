@@ -457,5 +457,35 @@ final class Billing extends ResourceClient
     {
         return parent::requestGet('/invoices/' . self::encode($id) . '/e-invoice', $query);
     }
+
+    /**
+     * @generated PATCH /account/reseller
+     * @param array<string, mixed>|null $body
+     * @return array<string, mixed>
+     */
+    public function update_reseller(?array $body = null): array
+    {
+        return parent::requestPatch('/account/reseller', $body);
+    }
+
+    /**
+     * @generated GET /account/reseller/prices
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function reseller_prices(?array $query = null): array
+    {
+        return parent::requestGet('/account/reseller/prices', $query);
+    }
+
+    /**
+     * @generated GET /account/reseller/revenue
+     * @param array<string, scalar|null>|null $query
+     * @return array<string, mixed>
+     */
+    public function reseller_revenue(?array $query = null): array
+    {
+        return parent::requestGet('/account/reseller/revenue', $query);
+    }
     // </generated-openapi>
 }
