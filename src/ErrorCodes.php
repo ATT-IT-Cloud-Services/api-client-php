@@ -52,6 +52,7 @@ final class ErrorCodes
     public const ADDRESS_IS_OUTSIDE_OF_YOUR_ASSIGNED_IPV6_SUBNET = 'addressIsOutsideOfYourAssignedIpv6Subnet';
     public const ADDRESS_NOT_FOUND = 'addressNotFound';
     public const ADDRESS_VALIDATION_FAILED = 'addressValidationFailed';
+    public const ADJUSTMENT_REASON_TOO_SHORT = 'adjustmentReasonTooShort';
     public const ADMIN_ACCESS_REQUIRED = 'adminAccessRequired';
     public const ADMIN_ACCOUNTS_CANNOT_BE_SELF_DELETED = 'adminAccountsCannotBeSelfDeleted';
     public const ADMIN_API_TOKEN_EXPIRY_INVALID = 'adminApiTokenExpiryInvalid';
@@ -208,6 +209,7 @@ final class ErrorCodes
     public const BACKUPS_NOT_SUPPORTED_FOR_THIS_PROVIDER = 'backupsNotSupportedForThisProvider';
     public const BALANCE_MUST_BE_A_VALID_NUMBER = 'balanceMustBeAValidNumber';
     public const BALANCE_MUST_BE_A_VALID_NUMBER2 = 'balanceMustBeAValidNumber2';
+    public const BALANCE_WOULD_BE_NEGATIVE = 'balanceWouldBeNegative';
     public const BIC_INVALID = 'bicInvalid';
     public const BIC_REQUIRED = 'bicRequired';
     public const BILLING_ADDRESS_IS_REQUIRED = 'billingAddressIsRequired';
@@ -729,6 +731,7 @@ final class ErrorCodes
     public const DATA_EXPORT_NOT_READY = 'dataExportNotReady';
     public const DATA_EXPORT_SCOPE_INVALID = 'dataExportScopeInvalid';
     public const DATA_SWITCH_ALREADY_OPEN = 'dataSwitchAlreadyOpen';
+    public const DATA_SWITCH_DOWNLOAD_INVALID = 'dataSwitchDownloadInvalid';
     public const DATA_SWITCH_NOT_CANCELLABLE = 'dataSwitchNotCancellable';
     public const DATA_SWITCH_NOT_FOUND = 'dataSwitchNotFound';
     public const DATA_SWITCH_RECEIPT_NOT_READY = 'dataSwitchReceiptNotReady';
@@ -1512,6 +1515,8 @@ final class ErrorCodes
     public const INVOICE_BILLING_NOT_ACTIVE = 'invoiceBillingNotActive';
     public const INVOICE_DELIVERY_FAILED = 'invoiceDeliveryFailed';
     public const INVOICE_DELIVERY_NO_RECIPIENT = 'invoiceDeliveryNoRecipient';
+    public const INVOICE_DISCOUNT_INVALID = 'invoiceDiscountInvalid';
+    public const INVOICE_DISCOUNT_ONLY_OPEN = 'invoiceDiscountOnlyOpen';
     public const INVOICE_HANDED_TO_COLLECTION = 'invoiceHandedToCollection';
     public const INVOICE_HAS_NO_LINKED_LEXWARE_DOCUMENT = 'invoiceHasNoLinkedLexwareDocument';
     public const INVOICE_NOT_FOUND = 'invoiceNotFound';
@@ -2888,6 +2893,9 @@ final class ErrorCodes
     public const YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_PLEASE_CONTACT_SUPPORT = 'yourAccountHasBeenSuspendedPleaseContactSupport';
     public const YOUR_EMAIL_IS_NOT_AUTHORIZED_FOR_THIS_OFFER = 'yourEmailIsNotAuthorizedForThisOffer';
     public const ZONE_HANDLE_NOT_SUPPORTED = 'zoneHandleNotSupported';
+    public const SETUP_IDENTITY_INCOMPLETE = 'setupIdentityIncomplete';
+    public const SETUP_STEP_UNKNOWN = 'setupStepUnknown';
+    public const SETUP_STEP_NOT_REVIEWABLE = 'setupStepNotReviewable';
 
     /** @return list<string> */
     public static function all(): array
@@ -2937,6 +2945,7 @@ final class ErrorCodes
             self::ADDRESS_IS_OUTSIDE_OF_YOUR_ASSIGNED_IPV6_SUBNET,
             self::ADDRESS_NOT_FOUND,
             self::ADDRESS_VALIDATION_FAILED,
+            self::ADJUSTMENT_REASON_TOO_SHORT,
             self::ADMIN_ACCESS_REQUIRED,
             self::ADMIN_ACCOUNTS_CANNOT_BE_SELF_DELETED,
             self::ADMIN_API_TOKEN_EXPIRY_INVALID,
@@ -3093,6 +3102,7 @@ final class ErrorCodes
             self::BACKUPS_NOT_SUPPORTED_FOR_THIS_PROVIDER,
             self::BALANCE_MUST_BE_A_VALID_NUMBER,
             self::BALANCE_MUST_BE_A_VALID_NUMBER2,
+            self::BALANCE_WOULD_BE_NEGATIVE,
             self::BIC_INVALID,
             self::BIC_REQUIRED,
             self::BILLING_ADDRESS_IS_REQUIRED,
@@ -3614,6 +3624,7 @@ final class ErrorCodes
             self::DATA_EXPORT_NOT_READY,
             self::DATA_EXPORT_SCOPE_INVALID,
             self::DATA_SWITCH_ALREADY_OPEN,
+            self::DATA_SWITCH_DOWNLOAD_INVALID,
             self::DATA_SWITCH_NOT_CANCELLABLE,
             self::DATA_SWITCH_NOT_FOUND,
             self::DATA_SWITCH_RECEIPT_NOT_READY,
@@ -4397,6 +4408,8 @@ final class ErrorCodes
             self::INVOICE_BILLING_NOT_ACTIVE,
             self::INVOICE_DELIVERY_FAILED,
             self::INVOICE_DELIVERY_NO_RECIPIENT,
+            self::INVOICE_DISCOUNT_INVALID,
+            self::INVOICE_DISCOUNT_ONLY_OPEN,
             self::INVOICE_HANDED_TO_COLLECTION,
             self::INVOICE_HAS_NO_LINKED_LEXWARE_DOCUMENT,
             self::INVOICE_NOT_FOUND,
@@ -5773,6 +5786,9 @@ final class ErrorCodes
             self::YOUR_ACCOUNT_HAS_BEEN_SUSPENDED_PLEASE_CONTACT_SUPPORT,
             self::YOUR_EMAIL_IS_NOT_AUTHORIZED_FOR_THIS_OFFER,
             self::ZONE_HANDLE_NOT_SUPPORTED,
+            self::SETUP_IDENTITY_INCOMPLETE,
+            self::SETUP_STEP_UNKNOWN,
+            self::SETUP_STEP_NOT_REVIEWABLE,
         ];
     }
 }
